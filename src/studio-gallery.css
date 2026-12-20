@@ -1,0 +1,99 @@
+/* Bespoke Modern Glassmorphism Showcase — AI Product Review Cinema & Creator IP Wall */
+#studio-viewer{padding:0;border:0;width:min(1120px,94vw);max-width:none;height:min(760px,90dvh);background:transparent;color:#eef6ff;overflow:visible}
+#studio-viewer::backdrop{background:rgba(4,9,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#studio-viewer[open]{display:flex}
+
+.studio-shell{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:linear-gradient(155deg,rgba(11,20,36,.96),rgba(7,14,27,.98));border:1px solid rgba(135,222,255,.26);box-shadow:0 28px 90px rgba(0,4,14,.82)}
+.studio-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 22px;border-bottom:1px solid rgba(140,224,255,.16);background:rgba(9,17,32,.72);flex-shrink:0}
+.studio-byline{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.14em;color:#d6f1ff}
+.studio-byline i{width:7px;height:7px;border-radius:50%;background:#6ce8ff;box-shadow:0 0 10px #6ce8ff}
+.studio-byline span{color:#7cd8f8;font-weight:500;opacity:.85}
+
+.studio-modes{display:flex;gap:8px;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(155,228,255,.16)}
+.studio-modes button{display:flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:transparent;color:#a8c6dc;font-size:13px;font-weight:600;transition:background .2s,color .2s}
+.studio-modes button small{font-size:10px;opacity:.75;font-weight:500}
+.studio-modes button[aria-pressed=true]{background:linear-gradient(135deg,#2d88c8,#48d6f0);color:#051322;box-shadow:0 4px 16px rgba(72,214,240,.28)}
+.studio-modes button[aria-pressed=true] small{opacity:.88;color:#051322}
+.studio-modes button:hover:not([aria-pressed=true]){color:#fff;background:rgba(255,255,255,.08)}
+
+.round-key{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(155,228,255,.22);color:#e6f6ff;transition:background .2s}
+.round-key:hover{background:rgba(130,224,255,.22)}
+
+.wing-scroll{flex:1;min-height:0;overflow-y:auto;padding:22px 24px 28px;display:flex;flex-direction:column;gap:22px;scrollbar-width:thin;scrollbar-color:rgba(130,224,255,.3) transparent}
+
+/* Top Hero Layout (Shared by AI Product Cinema & Creator IP Wall) */
+.cinema-hero,.creator-hero{display:grid;grid-template-columns:1.28fr 1fr;gap:22px;align-items:start}
+.cinema-player-col{display:flex;flex-direction:column;gap:10px}
+.cinema-screen-wrap{border-radius:12px;overflow:hidden;background:#030812;border:1px solid rgba(130,228,255,.28);box-shadow:0 16px 40px rgba(0,0,0,.55);aspect-ratio:16/9}
+#cinema-video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+
+.cinema-switcher{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vid-pill{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:10px;text-align:left;background:rgba(16,29,50,.84);border:1px solid rgba(135,222,255,.2);color:#d6e9f8;transition:border-color .2s,background .2s}
+.vid-pill svg{flex-shrink:0;color:#6ce8ff}
+.vid-pill span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vid-pill b{font-size:12.5px;font-weight:650;color:#fff}
+.vid-pill small{font-size:10.5px;color:#93b6ce}
+.vid-pill[aria-pressed=true]{background:linear-gradient(135deg,rgba(45,136,200,.28),rgba(72,214,240,.18));border-color:#6ce8ff;box-shadow:0 0 0 1px rgba(108,232,255,.35)}
+
+.cinema-brief-col,.creator-brief-col{display:flex;flex-direction:column;gap:12px}
+.wing-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;color:#72e8ff;text-transform:uppercase}
+.cinema-brief-col h2,.creator-brief-col h2{margin:0;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;color:#fff}
+.cinema-brief-col p,.creator-brief-col p{margin:0;font-size:13px;line-height:1.72;color:#bdd4e6}
+
+.kpi-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:2px}
+.kpi-strip div{padding:10px 12px;border-radius:10px;background:rgba(18,32,54,.72);border:1px solid rgba(135,222,255,.16);display:flex;flex-direction:column;gap:2px}
+.kpi-strip b{font-size:18px;font-weight:760;color:#82f2ff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi-strip span{font-size:11px;color:#a4bed2}
+
+.wing-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.studio-link{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:8px;font-size:12.5px;font-weight:620;text-decoration:none;color:#e6f6ff;background:rgba(255,255,255,.08);border:1px solid rgba(155,228,255,.26);transition:filter .2s,background .2s}
+.studio-link:hover{background:rgba(130,224,255,.18)}
+.studio-link.leading-link{background:linear-gradient(135deg,#2d88c8,#48d6f0);color:#041222;border-color:transparent;box-shadow:0 6px 20px rgba(72,214,240,.28)}
+.studio-link.leading-link:hover{filter:brightness(1.08)}
+
+/* Creator IP Screenshot + Direct Platform Pills */
+.creator-shot-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(135,222,255,.28);background:#08111f;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#douyin-hero-img{display:block;width:100%;height:auto;max-height:330px;object-fit:cover}
+.shot-badge{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:6px;background:rgba(6,13,26,.84);border:1px solid rgba(135,222,255,.32);font-size:11px;color:#cdefff}
+
+.platform-pills{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px}
+.plat-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:9px;text-decoration:none;background:rgba(17,31,52,.82);border:1px solid rgba(135,222,255,.2);color:#e6f6ff;font-size:12px;transition:border-color .2s,background .2s}
+.plat-pill b{font-weight:650;color:#fff}
+.plat-pill span{font-size:11px;color:#82dcf8}
+.plat-pill:hover,.plat-pill.is-active{border-color:#72e8ff;background:rgba(46,138,200,.24)}
+.plat-pill.copy-pill{grid-column:1/-1;justify-content:center;gap:10px}
+
+/* Clean 3-Card Matrix Section */
+.wing-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:6px;border-top:1px solid rgba(140,224,255,.15)}
+.wing-section-head h3{margin:0;font-size:16px;font-weight:700;color:#fff;letter-spacing:.02em}
+.wing-section-head span{font-size:12px;color:#93b3ca}
+
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.showcase-card{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:rgba(14,25,44,.82);border:1px solid rgba(135,222,255,.2);transition:transform .22s,border-color .22s}
+.showcase-card:hover{transform:translateY(-3px);border-color:rgba(135,232,255,.55)}
+.card-media{position:relative;aspect-ratio:16/10;background:#07101f;overflow:hidden}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block}
+.card-cat{position:absolute;left:8px;top:8px;font-style:normal;font-size:10px;font-weight:650;padding:3px 8px;border-radius:999px;background:rgba(6,13,26,.84);color:#9eeeff;border:1px solid rgba(135,222,255,.28)}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h4{margin:0;font-size:15px;font-weight:700;color:#fff}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px}
+.card-tags span{font-size:10.5px;padding:2px 7px;border-radius:4px;background:rgba(114,232,255,.12);color:#9beeff;border:1px solid rgba(114,232,255,.22)}
+.card-body p{margin:0;font-size:12px;line-height:1.65;color:#bcd2e4;flex:1}
+.card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.card-btn{display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;border-radius:6px;font-size:11.5px;font-weight:620;text-decoration:none;background:rgba(255,255,255,.08);color:#e4f5ff;border:1px solid rgba(155,228,255,.24)}
+.card-btn.primary{background:linear-gradient(135deg,#2d88c8,#48d6f0);color:#041222;border-color:transparent}
+.card-btn:hover{filter:brightness(1.1)}
+
+#studio-cue{margin:8px 0 0;font-size:11.5px;color:#cdeeff;letter-spacing:.04em}
+#studio-cue:before{content:"▸ ";color:#72e8ff}
+
+@media(max-width:860px){
+  .cinema-hero,.creator-hero{grid-template-columns:1fr}
+  .product-grid{grid-template-columns:1fr}
+  .wing-section-head{flex-direction:column;gap:4px}
+  .studio-bar{padding:12px 14px;flex-wrap:wrap}
+  .studio-byline{display:none}
+  .studio-modes button{padding:6px 11px;font-size:12px}
+  .studio-modes button small{display:none}
+  .wing-scroll{padding:16px}
+}

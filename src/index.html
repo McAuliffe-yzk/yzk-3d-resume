@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#071122">
+<title>Yan Zikun. · 闫子奇 3D 个人简历</title><meta name="description" content="闫子奇（Yan 子坤）的 3D 交互式个人简历：四川大学、浙江大学、自媒体偏光片场、链星匣创业、藏书阁与下一站字节跳动。">
+<meta property="og:title" content="Yan Zikun. · 闫子奇 3D 交互个人简历">
+<meta property="og:description" content="川大百佳 → 浙大五好 → 抖音 11.3w 创作者 → 提示词大师联创 → 下一站字节跳动 AI 创新策略经理。内置 3D 群岛漫游与 2D 精装作品集双模切换。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071122'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%237ce2ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ffcb94'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./studio-gallery.css">
+</head>
+<body>
+<div id="atlas" data-camera="map">
+  <main id="viewport" aria-label="闫子奇的 3D 个人简历群岛。点击物件触发动画与故事，点击地面行走">
+    <div id="mapBackdrop" aria-hidden="true"></div><div id="mapStill"></div><div id="mapWorld"></div>
+  </main>
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">Yan Zikun<span>.</span></div>
+      <div class="preloader-sub">正在点亮六座时空岛屿 · AI 产品 &amp; 内容策略</div>
+      <div class="preloader-bar"><i></i></div>
+    </div>
+  </div>
+  <div class="screen-shade" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="#scu" aria-label="Yan Zikun，回到四川大学">Yan Zikun<span>.</span></a><span class="brand-rule" aria-hidden="true"></span><span class="edition">AI 产品 · 内容策略</span>
+    <div class="tools">
+      <button class="dossier recruiter-pill" id="open-recruiter" title="30秒面试官速览 · 岗位胜任力总览与一键直达验证"><i class="ico-bolt" aria-hidden="true"></i><span>面试官速览</span></button>
+      <button class="dossier portfolio-pill" id="open-2d" title="站内展开全新升级版 2D 精装作品集（支持反向直达 3D 岛屿）"><i class="ico-2d" aria-hidden="true"></i><span>2D 作品集</span></button>
+      <button class="dossier" id="toggle-filmstrip" aria-pressed="true" title="展开/收起左侧个人摄影胶卷"><i class="ico-film" aria-hidden="true"></i><span>胶卷</span></button>
+      <button class="dossier" id="toggle-sound" aria-pressed="true" title="开关舒缓古琴环境音与音效"><i class="ico-sound" aria-hidden="true"></i><span id="sound-label">音效</span></button>
+      <button class="dossier" id="cycle-outfit" title="切换人物装束或预览飞行姿态"><i class="ico-outfit" aria-hidden="true"></i><span id="outfit-label">换装</span></button>
+      <button class="dossier" id="open-chart"><i class="ico-map" aria-hidden="true"></i>航线图</button>
+      <button class="dossier" id="summary"><i class="ico-sheet" aria-hidden="true"></i><span>履历</span></button>
+      <button class="dossier" id="share-site" title="一键复制当前网址分享给朋友或面试官"><i class="ico-share" aria-hidden="true"></i><span>分享</span></button>
+    </div>
+  </header>
+
+  <!-- Dedicated Left Vertical 35mm Filmstrip Reel for Yan Zikun's 10 Personal Photographs -->
+  <aside id="filmstrip" aria-label="个人摄影胶卷画廊">
+    <div class="filmstrip-head"><span>FILM · 10</span><button id="collapse-filmstrip" type="button" aria-label="收起胶卷">‹</button></div>
+    <div id="filmstrip-track" role="list"></div>
+  </aside>
+
+  <article id="chapter" aria-live="polite">
+    <div class="location"><i aria-hidden="true"></i><span id="period"></span><span class="sep">/</span><span id="place"></span></div>
+    <div class="title-row">
+      <img id="chapter-logo" alt="" hidden>
+      <h1 id="display-title" lang="en">Sichuan Univ.</h1>
+    </div>
+    <div class="chap-meta"><h2 id="chapter-title">四川大学</h2><span class="meta-line"></span><span id="count"></span></div>
+    <p id="studio-cue" hidden></p>
+  </article>
+
+  <div id="map-tools"><button id="zoom-out" aria-label="缩小视角">−</button><button id="home-view" aria-label="复位视角">◎</button><button id="zoom-in" aria-label="放大视角">＋</button></div>
+  <div id="tip" role="presentation" hidden></div>
+  <div id="leader" aria-hidden="true" hidden></div><div id="anchor-dot" aria-hidden="true" hidden></div>
+  <aside id="note" aria-label="物件故事" aria-live="polite" hidden>
+    <div class="note-head"><span id="category"></span><button id="close-note" aria-label="关闭物件故事">×</button></div>
+    <h2 id="object-title"></h2>
+    <div id="note-metrics" hidden></div>
+    <div id="note-photo-wrap" hidden><img id="note-photo" alt="真实资料图片"><span class="photo-zoom-hint">点击查看大图</span></div>
+    <p id="copy"></p>
+    <button id="note-video-btn" type="button" hidden>▶ 打开大放映厅观看实拍视频</button>
+    <div class="response"><i aria-hidden="true"></i><span id="fx-label"></span></div>
+  </aside>
+  <div id="focus-objects" aria-label="场景中的互动物件"></div>
+  <div id="onboard-toast" hidden>
+    <span>✦ 拖动环看岛屿 · 滚轮御剑自由飞行 · 点击建筑查看 KPI 与实录视频</span>
+    <button type="button" id="close-onboard" aria-label="关闭提示">×</button>
+  </div>
+  <div id="site-toast" role="status" aria-live="polite" hidden></div>
+  <footer>
+    <nav aria-label="人生六岛时间线" id="route">
+      <button data-stop="0" aria-current="step"><span>学业① · 20-24</span><b>四川大学</b></button>
+      <button data-stop="1"><span>学业② · 24-27</span><b>浙江大学</b></button>
+      <button data-stop="2"><span>副业 · 22-今</span><b>偏光片场</b></button>
+      <button data-stop="3"><span>创业 · 链星匣</span><b>提示词大师</b></button>
+      <button data-stop="4"><span>精神书库</span><b>时空藏书阁</b></button>
+      <button data-stop="5"><span>事业 · 下一站</span><b>字节跳动</b></button>
+    </nav>
+    <div class="bottom-right"><span id="hint">点物件探索 · 滚轮切换下一站</span><button id="tour" aria-pressed="false"><i aria-hidden="true"></i><span>漫游</span></button></div>
+  </footer>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-content"><button id="close-sheet" aria-label="关闭履历">×</button><div class="sheet-hero"><img id="sheet-avatar" alt="闫子奇肖像"><div><p class="sheet-kicker">学业 · 副业 · 创业 · 事业</p><h2 id="sheet-title">闫子奇 · Yan 子坤</h2></div></div><p class="sheet-lead">四川大学环境工程本科（百佳学生）→ 浙江大学资源与环境硕士（五好研究生），抖音 11.3w+ 粉丝创作者，链星匣「影视级提示词大师」联合创始人，历经 AIGC 双实习沉淀，下一站加入字节跳动担任 AI 创新策略经理（内容运营）。</p><ol id="entries"></ol><p class="date-note">过去已过去，未来还未来 · 坐标杭州 · 邮箱 scybyzk@163.com</p><div class="sheet-links"><a class="project" href="https://mcauliffe-yzk.github.io/yzk_portfolio/" target="_blank" rel="noopener noreferrer">2D 跨界作品集 ↗</a><a class="project" href="https://github.com/McAuliffe-yzk" target="_blank" rel="noopener noreferrer">GitHub 开源项目 ↗</a><a class="project" href="https://promptmaster.novastarbox.com/login?returnTo=%2Fapp" target="_blank" rel="noopener noreferrer">影视级提示词大师 ↗</a></div></div></dialog>
+<dialog id="chart" aria-labelledby="chart-title"><div class="chart-head"><div><p class="sheet-kicker">Yan Zikun · 成长历程</p><h2 id="chart-title">六岛历程航线图</h2></div><button id="close-chart" aria-label="关闭航线图">×</button></div><div id="chart-field"><canvas aria-hidden="true" id="chart-flow"></canvas></div><p class="chart-foot">点击任意岛屿，前往下一段人生阶段 <span>川大 → 浙大 → 自媒体 → 创业 → 藏书阁 → 字节跳动</span></p></dialog>
+<dialog id="lightbox" aria-label="高清图片预览"><button id="close-lightbox" aria-label="关闭大图">×</button><img id="lightbox-img" alt="高清预览"><p id="lightbox-cap"></p></dialog>
+
+<!-- Embedded Upgraded 2D Portfolio Seamless Fullscreen Drawer -->
+<dialog id="portfolio2d" aria-label="闫子奇 2D 精装作品集">
+  <div class="p2d-shell">
+    <div class="p2d-bar">
+      <div class="p2d-title"><i></i><span>Yan Zikun · 2D 精装个人作品集</span><em>点击站内任意「在 3D 查看」按钮可反向御剑飞岛</em></div>
+      <div class="p2d-actions">
+        <a class="p2d-ext" href="https://mcauliffe-yzk.github.io/yzk_portfolio/" target="_blank" rel="noopener noreferrer">独立网址打开 ↗</a>
+        <button type="button" id="close-2d" class="p2d-close">← 返回 3D 群岛</button>
+      </div>
+    </div>
+    <iframe id="portfolio2d-frame" title="闫子奇 2D 精装个人作品集" loading="lazy"></iframe>
+  </div>
+</dialog>
+
+<!-- 30-Second Recruiter Quick-Scan Modal with One-Click Sword-Flight Verification -->
+<dialog id="recruiter" aria-labelledby="recruiter-title">
+  <div class="recruiter-shell">
+    <div class="recruiter-head">
+      <div class="recruiter-id">
+        <img id="recruiter-avatar" alt="闫子奇肖像">
+        <div>
+          <p class="sheet-kicker">RECRUITER QUICK-SCAN · 30 秒看懂候选人</p>
+          <h2 id="recruiter-title">闫子奇 · AI 产品与内容策略复合型人才</h2>
+          <p class="recruiter-sub">四川大学本科（百佳学生）→ 浙江大学硕士（五好研究生） · 下一站：字节跳动 AI 创新策略经理（内容运营）</p>
+        </div>
+      </div>
+      <button id="close-recruiter" type="button" aria-label="关闭面试官速览">×</button>
+    </div>
+
+    <div class="recruiter-metrics">
+      <div><b>11.3万粉</b><span>抖音 120.7万赞 · 632 作品</span></div>
+      <div><b>3.5→1.5</b><span>提示词大师抽卡降半 · +133%</span></div>
+      <div><b>IF 15.1</b><span>SCI 一区/二区一作 · R²=0.93</span></div>
+      <div><b>挑战杯国特</b><span>12,777 人调研 · AIGC 双实习</span></div>
+    </div>
+
+    <div class="recruiter-pillars">
+      <article class="pillar-card">
+        <div class="pillar-top"><em>01</em><h3>AI 产品 0→1 与商业闭环</h3></div>
+        <p>链星匣「影视级提示词大师」联创：搭建 6 阶段 Multi-Agent 与 100+ RAG 案例库，30 组对照评测抽卡由 3.5 次降至 1.5 次（产能 +133.33%），初芯黑客松点火榜 #1，一轮转化 100+ 订单；开源本地 Personal Agent「匣中镜」将初稿缩至 20 分钟。</p>
+        <div class="pillar-jumps">
+          <button type="button" class="jump-btn primary" data-jump-stage="3" data-jump-obj="cinema_startup">前往创业岛 · 看实播视频 →</button>
+          <button type="button" class="jump-btn" data-jump-stage="3" data-jump-obj="promptbox">查看 6 阶段 Agent 魔方塔 →</button>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-top"><em>02</em><h3>一线内容网感 × AIGC 增长实战</h3></div>
+        <p>全网 12w+ 粉丝创作者（抖音 11.3w / 632 作品，《研一日记》500w+、单条最高 314.7w）；数影未来 AI 漫剧归档 200+ 提示词使一致性 +90%、团队提效 50%；上海浦光星奕推动「Mirafans 镜界」上线并自研 28+ 竞品雷达 Agent。</p>
+        <div class="pillar-jumps">
+          <button type="button" class="jump-btn primary" data-jump-stage="2" data-jump-obj="screening">前往偏光片场 · 看 IP 战绩 →</button>
+          <button type="button" class="jump-btn" data-jump-stage="5" data-jump-obj="bytedance_tower">前往字节岛 · 看实习与规划 →</button>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-top"><em>03</em><h3>双名校工科底座与跨方统筹</h3></div>
+        <p>四川大学碳中和创新班（百佳学生 / CEJ IF 15.1 一作 / 挑战杯国特 / 校团委副主席统筹比亚迪 20w+ 集市）→ 浙江大学硕士（五好研究生 / Basinformer R²=0.9304 / 省重点研发软著第 2 / 华为 ICT 全国二等奖 / 浙大未来企业家俱乐部）。</p>
+        <div class="pillar-jumps">
+          <button type="button" class="jump-btn" data-jump-stage="0" data-jump-obj="archway">前往川大大红门 →</button>
+          <button type="button" class="jump-btn" data-jump-stage="1" data-jump-obj="qiushi">前往浙大紫金港南门 →</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="recruiter-foot">
+      <div class="recruiter-links">
+        <a href="https://promptmaster.novastarbox.com/login?returnTo=%2Fapp" target="_blank" rel="noopener noreferrer">提示词大师在线 Demo ↗</a>
+        <a href="https://mcauliffe-yzk.github.io/yzk_portfolio/" target="_blank" rel="noopener noreferrer">2D 跨界作品集 ↗</a>
+        <a href="https://github.com/McAuliffe-yzk" target="_blank" rel="noopener noreferrer">GitHub 开源 ↗</a>
+      </div>
+      <button type="button" id="copy-email" class="jump-btn">复制联系邮箱 scybyzk@163.com</button>
+    </div>
+  </div>
+</dialog>
+<noscript>请启用 JavaScript，探索闫子奇（Yan 子坤）的 3D 交互个人简历。</noscript>
+<script type="module" src="./app.js"></script>
+</body></html>

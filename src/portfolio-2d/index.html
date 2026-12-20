@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>闫子奇｜AI 产品与跨界创作作品集</title>
+<meta name="description" content="闫子奇（Yan子坤）的 2D 精装个人作品集：四川大学、浙江大学、抖音 11.3w 创作者、链星匣提示词大师联创、下一站字节跳动 AI 创新策略经理。">
+<meta name="theme-color" content="#070c17">
+<meta property="og:title" content="闫子奇｜AI 产品与跨界创作作品集">
+<meta property="og:description" content="川大百佳 → 浙大五好 → 抖音 11.3w 创作者 → 链星匣提示词大师联创 → 下一站字节跳动 AI 创新策略经理。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070c17'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%237ce2ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23e2b878'/%3E%3C/svg%3E">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --font-serif: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  --bg: #070b14;
+  --bg2: #0c1220;
+  --surface: #101726;
+  --surface2: #162034;
+  --gold: #e2b878;
+  --gold2: #f3d49b;
+  --cyan: #7be2ff;
+  --cyan2: #48c9f0;
+  --text: #eef3fb;
+  --text2: #a8bbd1;
+  --text3: #6c8098;
+  --glass: rgba(16, 26, 46, 0.62);
+  --glass-hover: rgba(24, 38, 66, 0.78);
+  --border: rgba(145, 208, 255, 0.14);
+  --border-gold: rgba(226, 184, 120, 0.28);
+  --border-hover: rgba(123, 226, 255, 0.42);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 18px 48px rgba(2, 6, 16, 0.56);
+  --ease: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  font-family: var(--font-sans);
+  background: radial-gradient(ellipse at 18% 0%, rgba(44, 88, 148, 0.18), transparent 46%),
+              radial-gradient(ellipse at 86% 18%, rgba(226, 184, 120, 0.10), transparent 42%),
+              var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  word-break: break-word;
+}
+a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: rgba(123, 226, 255, 0.35); border-radius: 3px; }
+
+/* Navigation */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 clamp(18px, 4vw, 48px); height: 64px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  background: rgba(7, 11, 20, 0.52);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(145, 208, 255, 0.08);
+  transition: all var(--ease);
+}
+nav.scrolled {
+  background: rgba(7, 11, 20, 0.90);
+  border-bottom-color: var(--border);
+  height: 58px;
+  box-shadow: 0 8px 32px rgba(2, 6, 16, 0.55);
+}
+.logo {
+  display: flex; align-items: center; gap: 9px;
+  font-weight: 700; font-size: 1rem; color: var(--text); text-decoration: none; white-space: nowrap;
+}
+.logo-mark {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--gold), var(--cyan));
+  box-shadow: 0 0 12px rgba(123, 226, 255, 0.65);
+}
+.brand-sub { color: var(--text2); font-weight: 400; font-size: 0.74rem; }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.nav-links { display: flex; gap: 4px; align-items: center; }
+.nav-links a {
+  color: var(--text2); text-decoration: none; font-size: 0.82rem; font-weight: 500;
+  padding: 6px 13px; border-radius: 8px; transition: all 0.25s ease; white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(123, 226, 255, 0.10); }
+.btn-3d-nav {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 24px; border: 1px solid rgba(123, 226, 255, 0.55);
+  background: linear-gradient(135deg, rgba(32, 92, 146, 0.85), rgba(22, 56, 94, 0.92));
+  color: #e8fbff; font-size: 0.78rem; font-weight: 650; text-decoration: none;
+  cursor: pointer; white-space: nowrap; transition: all 0.25s ease;
+  box-shadow: 0 0 18px rgba(72, 201, 240, 0.22);
+}
+.btn-3d-nav:hover { filter: brightness(1.14); transform: translateY(-1px); border-color: var(--cyan); }
+.menu-toggle { display: none; flex-direction: column; gap: 4px; background: none; border: 0; padding: 6px; cursor: pointer; }
+.menu-toggle span { width: 20px; height: 2px; background: var(--text); border-radius: 2px; }
+
+/* Hero */
+.hero {
+  min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+  position: relative; text-align: center; padding: 94px 20px 56px; overflow: hidden;
+}
+#particles-canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.glossy-overlay {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle 480px at var(--mx, 50%) var(--my, 35%), rgba(123, 226, 255, 0.08), transparent 65%);
+}
+.hero-content { position: relative; z-index: 1; width: 100%; max-width: 1120px; margin: 0 auto; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+  padding: 6px 16px; border-radius: 999px;
+  background: rgba(18, 32, 56, 0.78); border: 1px solid var(--border-gold);
+  font-size: 0.76rem; color: var(--gold2); margin-bottom: 18px; letter-spacing: 0.04em;
+}
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+.name-row { display: flex; align-items: baseline; justify-content: center; gap: clamp(8px, 1.8vw, 18px); }
+.name-label {
+  font-family: var(--font-mono); font-size: clamp(1rem, 2.5vw, 1.75rem); font-weight: 800;
+  letter-spacing: 0.08em; opacity: 0.36; user-select: none;
+}
+.name-left { color: var(--gold); }
+.name-right { color: var(--cyan); }
+.hero h1 {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: clamp(2.6rem, 6.8vw, 4.6rem); font-weight: 800; line-height: 1.1;
+  background: linear-gradient(135deg, #fff6e8 0%, var(--gold2) 45%, var(--cyan) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  letter-spacing: -0.02em;
+}
+.hero-subname { font-size: 0.94rem; color: var(--text2); margin: 8px 0 12px; }
+.hero-subname span { color: var(--gold2); font-weight: 600; }
+.slogan {
+  font-size: clamp(1rem, 2vw, 1.32rem); color: var(--text2); font-weight: 400;
+  max-width: 640px; margin: 0 auto 24px; line-height: 1.6;
+}
+.slogan em { color: var(--cyan); font-style: normal; font-weight: 600; }
+
+/* Official Milestone Emblems Ribbon */
+.milestone-ribbon {
+  display: flex; justify-content: center; align-items: stretch; gap: 12px; flex-wrap: wrap;
+  margin: 0 auto 24px; max-width: 920px;
+}
+.ms-pill {
+  flex: 1 1 240px; display: flex; align-items: center; gap: 12px; text-align: left;
+  padding: 11px 15px; border-radius: 12px;
+  background: var(--glass); border: 1px solid var(--border);
+  backdrop-filter: blur(12px); transition: all var(--ease);
+}
+.ms-pill:hover { border-color: var(--border-hover); transform: translateY(-2px); background: var(--glass-hover); }
+.ms-pill img {
+  width: 40px; height: 40px; border-radius: 50%; object-fit: contain; flex-shrink: 0;
+  padding: 4px; background: rgba(246, 251, 255, 0.95); border: 1px solid rgba(145, 224, 255, 0.45);
+}
+.ms-pill .ms-k { font-size: 0.68rem; color: var(--gold); letter-spacing: 0.08em; font-family: var(--font-mono); }
+.ms-pill .ms-t { font-size: 0.88rem; font-weight: 650; color: var(--text); line-height: 1.3; }
+.ms-pill .ms-s { font-size: 0.72rem; color: var(--text2); }
+
+/* 4-Col KPI Metric Rail */
+.metric-rail {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  max-width: 920px; margin: 0 auto 24px;
+}
+.metric-cell {
+  padding: 15px 14px; border-radius: 12px; text-align: left;
+  background: linear-gradient(155deg, rgba(18, 30, 52, 0.82), rgba(11, 18, 34, 0.88));
+  border: 1px solid var(--border);
+}
+.metric-cell b {
+  display: block; font-family: var(--font-mono); font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+  font-weight: 800; color: var(--cyan); font-variant-numeric: tabular-nums; line-height: 1.15;
+}
+.metric-cell.gold b { color: var(--gold2); }
+.metric-cell span { display: block; margin-top: 5px; font-size: 0.74rem; color: var(--text2); }
+
+/* Action Row & Tech Badges */
+.tech-stack { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
+.tech-badge {
+  padding: 4px 12px; border-radius: 6px; font-size: 0.73rem; font-family: var(--font-mono);
+  background: rgba(16, 26, 46, 0.65); border: 1px solid var(--border); color: var(--text2);
+}
+.contact-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 42px; padding: 9px 20px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+  text-decoration: none; cursor: pointer; transition: all 0.25s ease;
+  background: var(--glass); border: 1px solid var(--border); color: var(--text);
+}
+.btn:hover { background: var(--glass-hover); border-color: var(--border-hover); transform: translateY(-2px); }
+.btn.primary {
+  background: linear-gradient(135deg, #2b82c4, #4ed8f2); border-color: transparent; color: #041222;
+  box-shadow: 0 8px 26px rgba(72, 201, 240, 0.28);
+}
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.gold {
+  background: linear-gradient(135deg, #d7a660, #f0cf8e); border-color: transparent; color: #161006;
+}
+.btn.sm { min-height: 34px; padding: 6px 13px; font-size: 0.77rem; border-radius: 8px; }
+.btn-fly {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 13px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+  background: rgba(78, 216, 242, 0.12); border: 1px solid rgba(123, 226, 255, 0.34);
+  color: var(--cyan); text-decoration: none; cursor: pointer; transition: all 0.22s ease;
+}
+.btn-fly:hover { background: rgba(78, 216, 242, 0.24); border-color: var(--cyan); transform: translateY(-1px); }
+
+/* Horizontal Photo Reel */
+.photo-gallery { margin: 34px auto 0; max-width: 960px; }
+.gallery-head {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+  font-size: 0.74rem; color: var(--text3); font-family: var(--font-mono); letter-spacing: 0.08em;
+}
+.gallery-track {
+  display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.gallery-item {
+  flex-shrink: 0; position: relative; border-radius: 12px; overflow: hidden; cursor: zoom-in;
+  border: 1px solid var(--border); background: var(--surface); scroll-snap-align: start;
+  transition: transform var(--ease), border-color var(--ease);
+}
+.gallery-item:hover { transform: translateY(-3px); border-color: var(--border-hover); }
+.gallery-item img { display: block; height: 220px; width: auto; object-fit: cover; }
+
+/* Sections */
+.section { padding: 72px 20px; position: relative; }
+.section-alt { background: rgba(11, 17, 30, 0.72); border-top: 1px solid rgba(145, 208, 255, 0.06); border-bottom: 1px solid rgba(145, 208, 255, 0.06); }
+.section-inner { max-width: 1120px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 42px; }
+.section-number {
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--gold); letter-spacing: 0.24em;
+  margin-bottom: 8px; font-weight: 600;
+}
+.section-header h2 {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: clamp(1.7rem, 3.6vw, 2.55rem); font-weight: 700; margin-bottom: 8px;
+}
+.section-header h2 .highlight { color: var(--gold2); }
+.section-header p { color: var(--text2); font-size: 0.9rem; max-width: 560px; margin: 0 auto; }
+.section-divider {
+  width: 52px; height: 2px; margin: 14px auto 0; border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--cyan));
+}
+.sub-title-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin: 38px 0 16px;
+}
+.sub-title-row:first-of-type { margin-top: 0; }
+.sub-title-row h3 {
+  font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 10px;
+}
+.sub-title-row h3::before {
+  content: ""; width: 4px; height: 18px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold), var(--cyan));
+}
+
+/* Cards & Grids */
+.card {
+  border-radius: var(--radius); overflow: hidden;
+  background: linear-gradient(155deg, rgba(17, 26, 44, 0.88), rgba(11, 18, 32, 0.94));
+  border: 1px solid var(--border); transition: all var(--ease);
+}
+.card:hover { border-color: var(--border-hover); box-shadow: var(--shadow); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.stack { display: flex; flex-direction: column; gap: 20px; }
+
+/* Feature Project Landscape Cards */
+.feature-card {
+  display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+  gap: clamp(20px, 3.2vw, 40px); align-items: center; padding: clamp(20px, 3vw, 32px);
+}
+.feature-card.flagship {
+  background: linear-gradient(140deg, rgba(22, 42, 72, 0.86), rgba(11, 18, 34, 0.96));
+  border-color: rgba(123, 226, 255, 0.30);
+}
+.fc-media img {
+  width: 100%; height: auto; display: block; border-radius: 12px;
+  border: 1px solid var(--border); cursor: zoom-in;
+}
+.fc-screen-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.fc-screen-pair img { border-radius: 12px; border: 1px solid var(--border); width: 100%; height: auto; cursor: zoom-in; }
+.fc-kicker {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--cyan); margin-bottom: 6px;
+}
+.fc-content h4 { font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 750; margin-bottom: 10px; line-height: 1.3; }
+.fc-content h4 small { font-size: 0.76rem; font-weight: 500; color: var(--gold2); margin-left: 6px; }
+.fc-content p { font-size: 0.86rem; color: var(--text2); line-height: 1.8; }
+.tags { display: flex; gap: 7px; flex-wrap: wrap; margin: 14px 0 16px; }
+.tag {
+  padding: 3px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 500;
+  background: rgba(226, 184, 120, 0.12); color: var(--gold2); border: 1px solid rgba(226, 184, 120, 0.24);
+}
+.tag.cyan { background: rgba(123, 226, 255, 0.11); color: var(--cyan); border-color: rgba(123, 226, 255, 0.28); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* Inline Video Cinema Strip inside Prompt Master Flagship */
+.video-strip {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px;
+}
+.video-trigger {
+  position: relative; border-radius: 11px; overflow: hidden; border: 1px solid rgba(123, 226, 255, 0.34);
+  background: #060b14; padding: 0; text-align: left; cursor: pointer; display: block; width: 100%;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.video-trigger:hover { transform: translateY(-2px); border-color: var(--cyan); }
+.video-trigger img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; opacity: 0.82; transition: opacity 0.25s; }
+.video-trigger:hover img { opacity: 1; }
+.video-trigger .vt-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 10px 12px; background: linear-gradient(180deg, rgba(6, 11, 20, 0.08) 25%, rgba(6, 11, 20, 0.90) 100%);
+}
+.vt-play {
+  position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%);
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(78, 216, 242, 0.90); color: #041222; font-size: 16px; font-weight: 900;
+  box-shadow: 0 0 24px rgba(78, 216, 242, 0.55);
+}
+.vt-overlay b { font-size: 0.82rem; color: #fff; }
+.vt-overlay span { font-size: 0.7rem; color: var(--cyan); font-family: var(--font-mono); }
+
+/* Douyin Showcase */
+.dy-shot { width: 100%; display: block; border-bottom: 1px solid var(--border); cursor: zoom-in; }
+.dy-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+}
+.dy-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: center; min-width: 260px; }
+.dy-stat b { display: block; font-size: 1.38rem; font-family: var(--font-mono); color: var(--gold2); }
+.dy-stat span { font-size: 0.72rem; color: var(--text2); }
+.dy-virals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 16px 24px 20px; }
+.dy-v {
+  padding: 12px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+.dy-v b { display: block; font-size: 0.86rem; color: var(--text); margin-bottom: 2px; }
+.dy-v span { font-size: 0.74rem; color: var(--cyan); }
+.dy-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 14px 24px 20px; border-top: 1px solid var(--border);
+}
+
+/* Media Card (AIGC & Novel) */
+.media-card-img { width: 100%; aspect-ratio: 16/9; overflow: hidden; background: var(--surface); cursor: zoom-in; }
+.media-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+.card:hover .media-card-img img { transform: scale(1.03); }
+.card-pad { padding: 20px 22px 22px; }
+.card-pad h4 { font-size: 1.02rem; margin-bottom: 6px; }
+.card-pad p { font-size: 0.84rem; color: var(--text2); line-height: 1.7; margin-bottom: 12px; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 26px; display: flex; flex-direction: column; gap: 18px; }
+.timeline::before {
+  content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px;
+  background: linear-gradient(180deg, var(--cyan), var(--gold), rgba(123, 226, 255, 0.1));
+}
+.tl-item {
+  position: relative; padding: 18px 22px; border-radius: 12px;
+  background: var(--glass); border: 1px solid var(--border);
+}
+.tl-item.highlight-bd {
+  background: linear-gradient(135deg, rgba(24, 52, 92, 0.76), rgba(12, 22, 42, 0.90));
+  border-color: rgba(123, 226, 255, 0.42);
+}
+.tl-item::before {
+  content: ""; position: absolute; left: -24px; top: 24px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--cyan); border: 2px solid var(--bg); box-shadow: 0 0 10px var(--cyan);
+}
+.tl-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.tl-title-wrap { display: flex; align-items: center; gap: 10px; }
+.tl-logo { width: 28px; height: 28px; border-radius: 50%; object-fit: contain; padding: 3px; background: #f4f9ff; }
+.tl-item h4 { font-size: 1rem; font-weight: 700; }
+.tl-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 0.76rem; }
+.tl-role { padding: 2px 9px; border-radius: 5px; background: rgba(226, 184, 120, 0.14); color: var(--gold2); border: 1px solid rgba(226, 184, 120, 0.26); }
+.tl-date { font-family: var(--font-mono); color: var(--cyan); }
+.tl-item p { font-size: 0.84rem; color: var(--text2); line-height: 1.78; }
+.tl-outcome { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(145, 208, 255, 0.12); font-size: 0.8rem; color: var(--gold2); font-weight: 600; }
+
+/* Papers */
+.paper-card {
+  padding: 18px 22px; border-radius: 12px; background: var(--glass); border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.paper-card:last-child { margin-bottom: 0; }
+.paper-title { font-size: 0.94rem; font-weight: 600; color: var(--text); }
+.paper-sub { font-size: 0.82rem; color: var(--text2); margin: 3px 0 6px; }
+.paper-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 0.76rem; color: var(--text2); }
+
+/* Books */
+.book-card {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 22px 18px; border-radius: var(--radius); background: var(--glass); border: 1px solid var(--border);
+  transition: transform var(--ease), border-color var(--ease);
+}
+.book-card:hover { transform: translateY(-4px); border-color: var(--border-gold); }
+.book-spine {
+  width: 96px; height: 136px; border-radius: 6px; margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(226, 184, 120, 0.32); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  writing-mode: vertical-rl; font-family: var(--font-serif); font-size: 0.92rem;
+  letter-spacing: 0.16em; color: #f6e7cb; overflow: hidden;
+}
+.book-spine img { width: 100%; height: 100%; object-fit: cover; }
+.book-card h4 { font-size: 0.96rem; margin-bottom: 2px; }
+.book-card .bk-author { font-size: 0.74rem; color: var(--gold); margin-bottom: 8px; }
+.book-card p { font-size: 0.78rem; color: var(--text2); line-height: 1.6; }
+
+/* Dialog Modals (Lightbox & Video Cinema) */
+dialog.modal {
+  margin: auto; padding: 0; border: 0; background: transparent; color: var(--text);
+  max-width: min(960px, 94vw); max-height: 92dvh; overflow: visible;
+}
+dialog.modal::backdrop { background: rgba(4, 8, 18, 0.88); backdrop-filter: blur(10px); }
+.modal-box {
+  position: relative; background: #0b1322; border: 1px solid rgba(123, 226, 255, 0.32);
+  border-radius: 14px; padding: 18px; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+}
+.modal-close {
+  position: absolute; right: 12px; top: 10px; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(145, 224, 255, 0.30);
+  color: #fff; font-size: 20px; cursor: pointer; display: grid; place-items: center; z-index: 2;
+}
+#lb-img { max-width: 86vw; max-height: 76dvh; border-radius: 10px; display: block; object-fit: contain; margin: 0 auto; }
+#lb-cap { text-align: center; font-size: 0.82rem; color: var(--text2); margin-top: 10px; }
+#vid-title { font-size: 1rem; font-weight: 700; margin: 0 42px 10px 4px; color: var(--text); }
+#vid-player { width: min(880px, 86vw); max-height: 68dvh; border-radius: 10px; background: #000; display: block; }
+#vid-desc { font-size: 0.8rem; color: var(--text2); margin-top: 10px; }
+
+/* Footer */
+footer { padding: 42px 20px; text-align: center; border-top: 1px solid var(--border); }
+footer .f-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+footer a { color: var(--cyan); text-decoration: none; font-size: 0.82rem; font-weight: 500; }
+footer a:hover { text-decoration: underline; }
+footer p { color: var(--text3); font-size: 0.78rem; }
+
+/* Reveal Animation */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 960px) {
+  .metric-rail, .dy-virals, .grid-books { grid-template-columns: repeat(2, 1fr); }
+  .feature-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .brand-sub { display: none; }
+  .menu-toggle { display: flex; }
+  .nav-links {
+    display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(7, 11, 20, 0.96); padding: 12px 20px; border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+  .grid-2, .video-strip { grid-template-columns: 1fr; }
+  .gallery-item img { height: 180px; }
+  .dy-top, .dy-virals, .dy-foot { padding-left: 16px; padding-right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a class="logo" href="#home">
+    <span class="logo-mark"></span>
+    <span>闫子奇</span>
+    <span class="brand-sub">/ Yan子坤 · AI 产品 &amp; 内容策略</span>
+  </a>
+  <div class="nav-right">
+    <div class="nav-links" id="navLinks">
+      <a href="#home" class="active">主页</a>
+      <a href="#unconventional">AI 产品与内容</a>
+      <a href="#career">经历与字节新程</a>
+      <a href="#conventional">科研与竞赛</a>
+      <a href="#reading">精神书库</a>
+    </div>
+    <button type="button" class="btn-3d-nav" id="nav-3d-btn">✦ 3D 群岛世界</button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="展开导航">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section id="home" class="hero">
+  <canvas id="particles-canvas"></canvas>
+  <div class="glossy-overlay" id="glossyOverlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge reveal"><span class="dot"></span><span>过去已过去，未来还未来 · 下一站：字节跳动 AI 创新策略经理（内容运营）</span></div>
+    <div class="name-row reveal">
+      <span class="name-label name-left">ENFJ</span>
+      <h1>闫子奇</h1>
+      <span class="name-label name-right">ISFP</span>
+    </div>
+    <p class="hero-subname reveal">aka <span>Yan子坤</span> · 杭州 / 四川宜宾</p>
+    <p class="slogan reveal">
+      AI 时代的 <em>跨界创作者与产品人</em><br>
+      写代码 · 做内容 · 写小说 · 做产品 · 全都要
+    </p>
+
+    <div class="milestone-ribbon reveal">
+      <div class="ms-pill">
+        <img src="assets/logo-scu.webp" alt="四川大学校徽">
+        <div>
+          <div class="ms-k">2020 – 2024 · 学业 ①</div>
+          <div class="ms-t">四川大学 · 本科</div>
+          <div class="ms-s">环境工程碳中和创新班 · 百佳学生</div>
+        </div>
+      </div>
+      <div class="ms-pill">
+        <img src="assets/logo-zju.webp" alt="浙江大学校徽">
+        <div>
+          <div class="ms-k">2024 – 2027 · 学业 ②</div>
+          <div class="ms-t">浙江大学 · 硕士</div>
+          <div class="ms-s">资源与环境 · 五好研究生 · 未来企业家</div>
+        </div>
+      </div>
+      <div class="ms-pill">
+        <img src="assets/logo-bytedance.webp" alt="字节跳动标志">
+        <div>
+          <div class="ms-k">2026 – NEXT · 事业</div>
+          <div class="ms-t">字节跳动 · 下一站</div>
+          <div class="ms-s">AI 创新策略经理（内容运营）</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metric-rail reveal">
+      <div class="metric-cell gold"><b>11.3万粉</b><span>抖音 120.7万赞 · 632 原创作品</span></div>
+      <div class="metric-cell"><b>3.5 → 1.5</b><span>提示词大师抽卡降半 · 产能 +133%</span></div>
+      <div class="metric-cell gold"><b>IF 15.1</b><span>SCI 一区/二区一作 · R² = 0.9304</span></div>
+      <div class="metric-cell"><b>挑战杯国特</b><span>12,777 人调研 · 100+ 商业化订单</span></div>
+    </div>
+
+    <div class="tech-stack reveal">
+      <span class="tech-badge">Multi-Agent / RAG</span>
+      <span class="tech-badge">Claude Code</span>
+      <span class="tech-badge">Codex</span>
+      <span class="tech-badge">Trae</span>
+      <span class="tech-badge">Python / PyTorch</span>
+      <span class="tech-badge">RunningHub</span>
+      <span class="tech-badge">AIGC Video SOP</span>
+    </div>
+
+    <div class="contact-row reveal">
+      <button type="button" class="btn primary" id="hero-3d-btn">✦ 进入 3D 交互个人群岛</button>
+      <button type="button" class="btn" id="copy-email-btn">复制邮箱 scybyzk@163.com</button>
+      <a href="https://github.com/McAuliffe-yzk" class="btn" target="_blank" rel="noopener noreferrer">GitHub 开源 ↗</a>
+      <a href="https://v.douyin.com/PHjxAmv0urs/" class="btn" target="_blank" rel="noopener noreferrer">抖音 @Yan子坤 ↗</a>
+    </div>
+
+    <div class="photo-gallery reveal">
+      <div class="gallery-head">
+        <span>35MM PERSONAL ARCHIVE · 11 FRAMES</span>
+        <span>点击任意照片查看大图 →</span>
+      </div>
+      <div class="gallery-track" id="photo-track">
+        <div class="gallery-item" data-cap="闫子坤 · 个人肖像"><img src="assets/avatar.webp" alt="闫子坤肖像" decoding="async"></div>
+        <div class="gallery-item" data-cap="01 · 校园光影"><img src="assets/photo1.webp" alt="校园光影" loading="lazy" decoding="async"></div>
+        <div class="gallery-item" data-cap="02 · 望江记忆"><img src="assets/photo2.webp" alt="望江记忆" loading="lazy" decoding="async"></div>
+        <div class="gallery-item" data-cap="03 · 随行定格"><img src="assets/photo3.webp" alt="随行定格" loading="lazy" decoding="async"></div>
+        <div class="gallery-item" data-cap="04 · 日常记录"><img src="assets/photo4.webp" alt="日常记录" loading="lazy" decoding="async"></div>
+        <div class="gallery-item" data-cap="05 · 青春现场"><img src="assets/photo5.webp" alt="青春现场" loading="lazy" decoding="async"></div>
+        <div class="gallery-item" data-cap="06 · 远行瞬间"><img src="assets/photo6.webp" alt="远行瞬间" loading="lazy" decoding="async"></div>
+        <div class="gallery-item" data-cap="07 · 校园一隅"><img src="assets/photo7.webp" alt="校园一隅" loading="lazy" decoding="async"></div>
+        <div class="gallery-item" data-cap="08 · 城市漫游"><img src="assets/photo8.webp" alt="城市漫游" loading="lazy" decoding="async"></div>
+        <div class="gallery-item" data-cap="09 · 自我剪影"><img src="assets/photo9.webp" alt="自我剪影" loading="lazy" decoding="async"></div>
+        <div class="gallery-item" data-cap="10 · 光阴流转"><img src="assets/photo10.webp" alt="光阴流转" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 01: AI Products, Startup & Content IP -->
+<section id="unconventional" class="section section-alt">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-number">/ 01 · AI PRODUCT &amp; CREATOR IP</div>
+      <h2>不务正业的 <span class="highlight">工科生</span></h2>
+      <p>创业 0→1 产品交付 · 全网 12w+ 创作者体感 · AI Coding 开源造物</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="sub-title-row reveal">
+      <h3>AI 创业旗舰产品 · 链星匣「影视级提示词大师」</h3>
+      <button type="button" class="btn-fly" data-fly-stage="3" data-fly-obj="promptbox">✦ 在 3D 创业岛查看</button>
+    </div>
+
+    <div class="stack reveal">
+      <article class="card feature-card flagship">
+        <div class="fc-media">
+          <img src="assets/prompt-master.webp" alt="影视级提示词大师产品界面" class="zoomable" data-cap="链星匣 · 影视级提示词大师多 Agent 工作台" loading="lazy" decoding="async">
+          <div class="video-strip">
+            <button type="button" class="video-trigger" data-video="demo">
+              <img src="assets/video-demo-poster.webp" alt="成片效果演示视频封面" loading="lazy" decoding="async">
+              <span class="vt-play">▶</span>
+              <span class="vt-overlay"><b>成片效果演示视频</b><span>AIGC 成片实录 · 点击播放</span></span>
+            </button>
+            <button type="button" class="video-trigger" data-video="tour">
+              <img src="assets/video-tour-poster.webp" alt="产品实操演示视频封面" loading="lazy" decoding="async">
+              <span class="vt-play">▶</span>
+              <span class="vt-overlay"><b>产品全流程实操视频</b><span>多 Agent 实机演示 · 点击播放</span></span>
+            </button>
+          </div>
+        </div>
+        <div class="fc-content">
+          <span class="fc-kicker">Co-Founder · Multi-Agent Workflow · 2026.07–Present</span>
+          <h4>影视级提示词大师<small>（已上线 · 同步开源 Skill）</small></h4>
+          <p>面向 AIGC 视频创作者「写词混乱、需求丢失、成片不稳定」的真实痛点，搭建「意图理解—导演规划—RAG 案例检索—主笔初写—10 维质量审核—文稿重写」6 阶段 Multi-Agent 工作流与 100+ 影视级 RAG 案例库，完成从需求定义、PRD、UI、Vibe Coding 到商业化复盘全闭环。</p>
+          <p style="margin-top:8px;">30 组对照评测抽卡次数由 3.5 次降至 1.5 次（产能 +133.33%）；带队斩获初芯黑客松点火榜第一，触达 2000+ OPC 社群与 20+ 行业社群，一轮实现 100+ 订单转化，并主导二轮海外版竞品调研与定价规划。</p>
+          <div class="tags">
+            <span class="tag cyan">6 阶段 Multi-Agent</span>
+            <span class="tag cyan">抽卡 3.5→1.5 · +133%</span>
+            <span class="tag">初芯黑客松点火榜 #1</span>
+            <span class="tag">一轮 100+ 订单转化</span>
+          </div>
+          <div class="btn-row">
+            <a href="https://promptmaster.novastarbox.com/login?returnTo=%2Fapp" class="btn primary sm" target="_blank" rel="noopener noreferrer">访问在线产品 ↗</a>
+            <a href="https://github.com/McAuliffe-yzk/cinematic-prompt-master-skill" class="btn sm" target="_blank" rel="noopener noreferrer">GitHub 开源 Skill ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="sub-title-row reveal">
+      <h3>个人内容 IP · 抖音 11.3万粉丝 &amp; 小红书 1w+</h3>
+      <button type="button" class="btn-fly" data-fly-stage="2" data-fly-obj="camera">✦ 在 3D 偏光片场查看</button>
+    </div>
+
+    <div class="card reveal">
+      <img src="assets/douyin-new.webp" alt="抖音 @Yan子坤 11.3万粉丝 120.7万获赞 632部作品主页" class="dy-shot zoomable" data-cap="抖音 @Yan子坤 最新主页（11.3万粉 · 120.7万获赞 · 632 作品）" loading="lazy" decoding="async">
+      <div class="dy-top">
+        <div>
+          <h4 style="font-size:1.12rem;">Yan子坤 <span style="font-size:0.8rem;color:var(--text2);font-weight:400;">· 抖音号 ZikunZiqi926</span></h4>
+          <p style="font-size:0.84rem;color:var(--text2);margin-top:3px;">抖音官方邀约创作者 · 沉淀「明暗线 + 生活 + 故事感」内容 SOP 带动播赞提升 200%</p>
+        </div>
+        <div class="dy-stats">
+          <div class="dy-stat"><b>11.3万</b><span>抖音粉丝</span></div>
+          <div class="dy-stat"><b>120.7万</b><span>总获赞</span></div>
+          <div class="dy-stat"><b>632</b><span>原创作品</span></div>
+        </div>
+      </div>
+      <div class="dy-virals">
+        <div class="dy-v"><b>单条最高 314.7w</b><span>点赞 13.1w · 均播 5w+</span></div>
+        <div class="dy-v"><b>《研一日记》500w+</b><span>50 集长线陪伴专栏</span></div>
+        <div class="dy-v"><b>《结果》51.4w</b><span>《秋招结束》24.3w</span></div>
+        <div class="dy-v"><b>《科研进入 Agent》18.3w</b><span>35 条入选抖音精选</span></div>
+      </div>
+      <div class="dy-foot">
+        <div style="font-size:0.82rem;color:var(--text2);">同步运营 <strong style="color:var(--text);">小红书 @Yan子坤（1w+ 粉丝）</strong> · 全网累计 12w+ 粉丝</div>
+        <div class="btn-row">
+          <a href="https://v.douyin.com/PHjxAmv0urs/" class="btn sm primary" target="_blank" rel="noopener noreferrer">打开抖音主页 ↗</a>
+          <a href="https://www.xiaohongshu.com/user/profile/5be7f7716a9d040001637078" class="btn sm" target="_blank" rel="noopener noreferrer">小红书主页 ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-title-row reveal">
+      <h3>AI Coding 开源造物 &amp; AIGC 影视 / 小说作品</h3>
+      <button type="button" class="btn-fly" data-fly-stage="2" data-fly-obj="mirrorbox">✦ 前往 3D 匣中镜书案</button>
+    </div>
+
+    <div class="stack reveal">
+      <article class="card feature-card">
+        <div class="fc-media">
+          <img src="assets/xiangzhongjing.webp" alt="匣中镜 AI Vlogger Studio 界面" class="zoomable" data-cap="匣中镜 AI Vlogger Studio · 本地优先 Personal Agent" loading="lazy" decoding="async">
+        </div>
+        <div class="fc-content">
+          <span class="fc-kicker">Open-Source · Personal Agent</span>
+          <h4>匣中镜 AI Vlogger Studio</h4>
+          <p>面向个人创作者的本地优先 Personal Agent。将历史文稿蒸馏为可迭代的「个人创作 DNA」，结合真实素材与精神书库打通创作闭环。「镜中人」支持与被蒸馏的自己对话，「书中人」基于书库提供有出处的角色化交流。初稿耗时由 2–3 小时缩至 20 分钟，内容流量稳定性 78.24%，已服务 7 位博主。</p>
+          <div class="tags">
+            <span class="tag cyan">初稿 3h → 20m</span>
+            <span class="tag cyan">流量稳定性 78.24%</span>
+            <span class="tag">个人创作 DNA</span>
+            <span class="tag">镜中人 · 书中人</span>
+          </div>
+          <div class="btn-row">
+            <a href="https://github.com/McAuliffe-yzk/Xiazhongjing" class="btn sm" target="_blank" rel="noopener noreferrer">GitHub 查看源码 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card feature-card">
+        <div class="fc-media fc-screen-pair">
+          <img src="assets/xiuxinglu-paths.webp" alt="修行录修炼路径界面" class="zoomable" data-cap="《修行录》· 书生 / 剑修 / 武夫三路同修" loading="lazy" decoding="async">
+          <img src="assets/xiuxinglu-practice.webp" alt="修行录日常功课界面" class="zoomable" data-cap="《修行录》· 计时功课与养魂打卡" loading="lazy" decoding="async">
+        </div>
+        <div class="fc-content">
+          <span class="fc-kicker">AI Coding · Personal Growth App</span>
+          <h4>《修行录》国风自律成长应用</h4>
+          <p>受《剑来》长期主义启发，以国风修行体系重构日常专注与成长：书生、剑修、武夫三路同修，融合计时功课、养魂打卡、洞察记录、竹简待办与境界晋升，把抽象的自律变成清晰可视的修为积累。</p>
+          <div class="tags">
+            <span class="tag">书生 · 剑修 · 武夫</span>
+            <span class="tag">计时功课</span>
+            <span class="tag">竹简待办</span>
+            <span class="tag">境界晋升</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid-2 reveal" style="margin-top:20px;">
+      <article class="card">
+        <div class="media-card-img zoomable" data-cap="《偏光而行》原创小说改编 AI 影视先导片（10w+ 播放）">
+          <img src="assets/aigc-cover.webp" alt="《偏光而行》AI 先导片封面" loading="lazy" decoding="async">
+        </div>
+        <div class="card-pad">
+          <h4>AI 影视先导片 · 《偏光而行》</h4>
+          <p>基于个人起点连载玄幻小说独立完成分镜、一致性控制、动态生成与声画剪辑，全网播放突破 10w+。</p>
+          <div class="btn-row">
+            <a href="https://v.douyin.com/c1LjfhbDmns/" class="btn sm" target="_blank" rel="noopener noreferrer">抖音观看 ↗</a>
+            <a href="https://www.qidian.com/book/1049190666/" class="btn sm" target="_blank" rel="noopener noreferrer">起点原著（8w+人气）↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="media-card-img zoomable" data-cap="《神器系列：一念键》AI 数字人短片（10w+ 播放）">
+          <img src="assets/yijianjian.webp" alt="《神器系列：一念键》封面" loading="lazy" decoding="async">
+        </div>
+        <div class="card-pad">
+          <h4>AI 数字人短片 · 《神器系列：一念键》</h4>
+          <p>探索「真实人物表达 + AI 奇观场景」的青年向短片叙事范式，全网播放突破 10w+。</p>
+          <div class="btn-row">
+            <a href="https://v.douyin.com/LUVBbccZ2-U/" class="btn sm" target="_blank" rel="noopener noreferrer">抖音观看 ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: Career & Internships -->
+<section id="career" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-number">/ 02 · CAREER &amp; AIGC PRACTICE</div>
+      <h2>实习沉淀与 <span class="highlight">字节新程</span></h2>
+      <p>从 AIGC 内容/产品一线实战与创业闭环，迈向亿级内容生态</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="sub-title-row reveal">
+      <h3>职业轨迹与创业 / 实习经历</h3>
+      <button type="button" class="btn-fly" data-fly-stage="5" data-fly-obj="bytedance_tower">✦ 在 3D 字节新程岛查看</button>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-item highlight-bd">
+        <div class="tl-head">
+          <div class="tl-title-wrap">
+            <img src="assets/logo-bytedance.webp" alt="字节跳动标志" class="tl-logo">
+            <h4>字节跳动 · ByteDance</h4>
+          </div>
+          <span class="tl-date">下一站 · 2026–未来</span>
+        </div>
+        <div class="tl-meta"><span class="tl-role">AI 创新策略经理（内容运营）</span></div>
+        <p>将一线 11.3w 粉丝创作者的真实内容网感、从 0 到 1 打造 Multi-Agent 产品的工程闭环与数据策略思维深度融合，聚焦「AI 创作赋能 × 优质内容供给 × 创作者生态增长」。</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <h4>链星匣（成都）网络科技服务有限公司 · 天猫校园 OPC 生态</h4>
+          <span class="tl-date">2026.07 – 至今</span>
+        </div>
+        <div class="tl-meta"><span class="tl-role">联合创始人 / AI 产品与商业化负责人</span></div>
+        <p>· 核心产品：定义并交付「影视级提示词大师」6 阶段 Multi-Agent 与 100+ RAG 库，30 组对照测试抽卡由 3.5 次降至 1.5 次，产能 +133.33%。<br>
+           · 商业化与赛事生态：带队初芯黑客松获点火榜第一，触达 2000+ OPC 社群实现一轮 100+ 订单转化并规划二轮海外版；担任天猫校园 OPC 孵化赛道总负责人，在浙大创新创业学院指导下联合天猫校园、华为、智谱等协办「浙客松」，两周汇聚 220+ 项目、400+ 选手。</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <h4>上海浦光星奕文化科技有限公司</h4>
+          <span class="tl-date">2026.05 – 2026.07</span>
+        </div>
+        <div class="tl-meta"><span class="tl-role">AIGC 产品运营实习</span></div>
+        <p>全程参与真人数字人形象授权交易平台「Mirafans 镜界」小程序研发至上线，规范三视图上传与钱包功能链路；基于 React/Vite/TS 搭建 28+ 竞品雷达 Agent；沉淀电商短视频、形象管理、音频克隆三套 SOP，落地 60+ 示范案例。</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <h4>数影未来（杭州）智能科技有限公司</h4>
+          <span class="tl-date">2026.04 – 2026.05</span>
+        </div>
+        <div class="tl-meta"><span class="tl-role">AIGC 内容运营实习</span></div>
+        <p>筛选归档 200+ 条精细化可复用提示词，统一人物建模与分镜渲染标准，使画面风格一致性提升 90%、AI 试错率降低 40%、成本优化约 33%；梳理 AI 漫剧全链路 4 处增稳提效节点，团队效率提升 50%、周期缩短近一半。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: Academic, Research & Competitions -->
+<section id="conventional" class="section section-alt">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-number">/ 03 · ACADEMIC &amp; ENGINEERING</div>
+      <h2>不误正业的 <span class="highlight">工科生</span></h2>
+      <p>川大望江 → 浙大紫金港 · AI for Science 科研、省级平台交付与国家级商赛统筹</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="sub-title-row reveal">
+      <h3>学术论文发表（SCI 一区 / 二区）</h3>
+      <div class="btn-row">
+        <button type="button" class="btn-fly" data-fly-stage="0" data-fly-obj="reactor">✦ 飞往 3D 川大岛</button>
+        <button type="button" class="btn-fly" data-fly-stage="1" data-fly-obj="topology">✦ 飞往 3D 浙大岛</button>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="paper-card">
+        <div class="paper-title"><em>Photocatalysis for synergistic environmental remediation and H₂ production: A review</em></div>
+        <div class="paper-sub">光催化制氢协同环境治理：综述 · 第一作者 · Chemical Engineering Journal</div>
+        <div class="paper-meta"><span class="tag">SCI 一区一作</span><span class="tag cyan">IF 15.1</span><span>已见刊</span></div>
+      </div>
+      <div class="paper-card">
+        <div class="paper-title"><em>A hybrid deep learning model with topology-aware attention for multi-station water quality prediction at basin scale</em></div>
+        <div class="paper-sub">拓扑感知注意力嵌入的流域多站点水质预测混合深度学习模型 · 第一作者 · Journal of Water Process Engineering</div>
+        <div class="paper-meta"><span class="tag">SCI 二区一作</span><span class="tag cyan">IF 6.7</span><span>已见刊</span></div>
+      </div>
+      <div class="paper-card">
+        <div class="paper-title"><em>The synergistic effect of surface vacancies and heterojunctions for efficient photocatalysis: A review</em></div>
+        <div class="paper-sub">表面空位与异质结协同高效光催化综述 · 第二作者 · Separation and Purification Technology</div>
+        <div class="paper-meta"><span class="tag">SCI 一区二作</span><span class="tag cyan">IF 9.136</span><span>已见刊</span></div>
+      </div>
+    </div>
+
+    <div class="sub-title-row reveal"><h3>科研工程、国家级竞赛与校园生态</h3></div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-head">
+          <h4>长江流域水质预测 AI for Science 建模 &amp; 浙江省「尖兵」「领雁」研发攻关</h4>
+          <span class="tl-date">2024.09 – 2027.03</span>
+        </div>
+        <div class="tl-meta"><span class="tl-role">浙江大学 · 建模工程师 / 解决方案经理</span></div>
+        <p>设计时空混合模型 Basinformer（Transformer + LSTM + 拓扑注意力），精度达 R² = 0.9304；结合 CNN 图像识别与 ArcGIS 推动「流域水质预测预警智慧化平台 V1.0」从 0 到 1 交付政府侧应用，独立完成 SWAT-QUAL2K-LSTM 耦合模型构建。</p>
+        <div class="tl-outcome">软件著作权（排名第 2，导师第 1）· 浙江大学五好研究生 · 未来企业家俱乐部 2609 届 · 千问办公 / 天猫校园 / 阿里安全部校园大使</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <h4>第十届华为 ICT 大赛商业精英赛 &amp; 中航国际第五届航星计划</h4>
+          <span class="tl-date">2022 – 2026</span>
+        </div>
+        <div class="tl-meta"><span class="tl-role">交付经理 / 队长</span></div>
+        <p>· 华为 ICT 大赛（区域赛二等奖）：围绕「S 市 L 运营商 W 区昇腾智算中心」从架构、硬件、软件、交付、应急与运维六大维度构建完整交付方案。<br>
+           · 中航国际航星计划（二等奖）：针对飞亚达「心弦」腕表策划「抖音 3tag 活动」，打造航天文化与职场女性情感共鸣的双循环新媒体出圈方案。</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <h4>第 18 届「挑战杯」全国大学生课外学术科技作品竞赛</h4>
+          <span class="tl-date">2023.06 – 2023.10</span>
+        </div>
+        <div class="tl-meta"><span class="tl-role">国家级特等奖 · 中国社科院揭榜挂帅</span></div>
+        <p>围绕「高校就业困难毕业生」命题，调研 7 省市 38 所高校 12,777 名大学生与 7 个省市级人社部门，产出 10,707 份有效问卷、20 万字访谈与 12 万字报告，提出「一三四」就业培育工作体系。</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <h4>四川大学团委创业就业促进部（与校学生会平级）</h4>
+          <span class="tl-date">2021.06 – 2024.06</span>
+        </div>
+        <div class="tl-meta"><span class="tl-role">副部长 → 部门主任 → 副主席</span></div>
+        <p>作为「比亚迪 × 四川大学」主要负责人统筹就业办、比亚迪与校团委三方落地两天新能源集市（线上 20 万+ 曝光），主办校级「青创杯」双碳大赛，带队「青年红色筑梦之旅」深入四川乡村振兴一线。</p>
+        <div class="tl-outcome">四川大学百佳学生 · 顺利保研至浙江大学</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: Reading & Philosophy -->
+<section id="reading" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-number">/ 04 · TIME LIBRARY</div>
+      <h2>精神书库 · <span class="highlight">阅读分享</span></h2>
+      <p>反者道之动，弱者道之用。在噪声中校准底层世界观与审美定力。</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="sub-title-row reveal">
+      <h3>塑造我底层认知与审美的四本书</h3>
+      <button type="button" class="btn-fly" data-fly-stage="4" data-fly-obj="wheel">✦ 飞往 3D 时空藏书阁转经筒</button>
+    </div>
+
+    <div class="grid-books reveal">
+      <div class="book-card">
+        <div class="book-spine" style="background:linear-gradient(155deg,#192b3a,#0e1b28);">剑 来</div>
+        <h4>《剑来》</h4>
+        <div class="bk-author">烽火戏诸侯</div>
+        <p>「遇事不决，可问春风。」陈平安的笃定、分寸与长期主义，直接启发了《修行录》的开发。</p>
+      </div>
+      <div class="book-card">
+        <div class="book-spine" style="background:linear-gradient(155deg,#2e2012,#1b130a);">道德经</div>
+        <h4>《道德经》</h4>
+        <div class="bk-author">老子</div>
+        <p>「反者道之动，弱者道之用。」无论是科研建模、AI 产品还是内容生态，顺势而为更持久。</p>
+      </div>
+      <div class="book-card">
+        <div class="book-spine" style="background:linear-gradient(155deg,#122442,#091428);">埃隆·马斯克传</div>
+        <h4>《埃隆·马斯克传》</h4>
+        <div class="bk-author">沃尔特·艾萨克森</div>
+        <p>第一性原理与极限实干：把复杂问题拆解到底层真相，先亲手做出来再迭代到极致。</p>
+      </div>
+      <div class="book-card">
+        <div class="book-spine"><img src="assets/novel-cover.webp" alt="《偏光而行》小说封面" loading="lazy" decoding="async"></div>
+        <h4>《偏光而行》</h4>
+        <div class="bk-author">个人原创 · 起点 8w+ 人气</div>
+        <p>当光的偏振方向改变，世界呈现不同模样——写代码之外，用长篇虚构保存想象力。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-links">
+    <a href="mailto:scybyzk@163.com">scybyzk@163.com</a>
+    <a href="https://v.douyin.com/PHjxAmv0urs/" target="_blank" rel="noopener noreferrer">抖音 @Yan子坤</a>
+    <a href="https://github.com/McAuliffe-yzk" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://promptmaster.novastarbox.com/login?returnTo=%2Fapp" target="_blank" rel="noopener noreferrer">提示词大师</a>
+    <a href="https://mcauliffe-yzk.github.io/yzk-3d-resume/" id="footer-3d-link" target="_blank" rel="noopener noreferrer">3D 群岛简历 ↗</a>
+  </div>
+  <p>© 2026 闫子奇（Yan 子坤） · AI 产品与内容策略 · 最后更新：2026.12</p>
+</footer>
+
+<!-- HD Photo Lightbox -->
+<dialog id="lightbox" class="modal" aria-label="高清大图预览">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="lb-close" aria-label="关闭大图">×</button>
+    <img id="lb-img" alt="高清预览">
+    <p id="lb-cap"></p>
+  </div>
+</dialog>
+
+<!-- Inline Prompt Master Video Cinema Modal -->
+<dialog id="video-modal" class="modal" aria-label="提示词大师视频放映厅">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="vid-close" aria-label="关闭视频">×</button>
+    <h3 id="vid-title"></h3>
+    <video id="vid-player" controls playsinline preload="metadata"></video>
+    <p id="vid-desc"></p>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const URL_3D = 'https://mcauliffe-yzk.github.io/yzk-3d-resume/';
+  const STAGE_HASH = ['scu', 'zju', 'creator', 'startup', 'library', 'career'];
+  const IS_EMBED = window.self !== window.top || new URLSearchParams(location.search).get('embed') === '1';
+  const MEDIA_BASE = IS_EMBED ? '../media/' : './media/';
+
+  // Configure 3D <-> 2D seamless bridge buttons
+  const nav3d = document.getElementById('nav-3d-btn');
+  const hero3d = document.getElementById('hero-3d-btn');
+  const footer3d = document.getElementById('footer-3d-link');
+  function go3D(stage, obj) {
+    if (IS_EMBED) {
+      window.parent.postMessage(
+        stage != null ? {type: 'yzk-fly-3d', stage: Number(stage), obj: obj || null} : {type: 'yzk-close-2d'},
+        '*'
+      );
+    } else {
+      const hash = stage != null && STAGE_HASH[stage] ? '#' + STAGE_HASH[stage] : '';
+      window.open(URL_3D + hash, '_blank', 'noopener');
+    }
+  }
+  if (IS_EMBED) {
+    nav3d.style.display = 'none';
+    hero3d.textContent = '← 返回 3D 交互群岛';
+    footer3d.textContent = '← 返回 3D 群岛';
+    footer3d.removeAttribute('target');
+    footer3d.href = '#';
+    footer3d.onclick = e => { e.preventDefault(); go3D(null, null); };
+  }
+  nav3d.onclick = () => go3D(null, null);
+  hero3d.onclick = () => go3D(null, null);
+  document.querySelectorAll('[data-fly-stage]').forEach(btn => {
+    btn.onclick = () => go3D(btn.dataset.flyStage, btn.dataset.flyObj);
+  });
+
+  // One-click copy email
+  const copyBtn = document.getElementById('copy-email-btn');
+  copyBtn.onclick = async () => {
+    try { await navigator.clipboard.writeText('scybyzk@163.com'); } catch {}
+    copyBtn.textContent = '已复制 scybyzk@163.com ✓';
+    setTimeout(() => { copyBtn.textContent = '复制邮箱 scybyzk@163.com'; }, 2200);
+  };
+
+  // HD Lightbox for photo reel & screenshots
+  const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  function openLb(src, cap) {
+    lbImg.src = src; lbCap.textContent = cap || '';
+    if (!lb.open) lb.showModal();
+  }
+  document.querySelectorAll('.gallery-item').forEach(el => {
+    el.onclick = () => openLb(el.querySelector('img').src, el.dataset.cap);
+  });
+  document.querySelectorAll('.zoomable').forEach(el => {
+    el.onclick = () => {
+      const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+      if (img) openLb(img.src, el.dataset.cap || img.alt);
+    };
+  });
+  document.getElementById('lb-close').onclick = () => lb.close();
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+  // Inline Prompt Master Video Modal
+  const VIDEOS = {
+    demo: {
+      title: '《影视级提示词大师》成片效果演示视频',
+      src: MEDIA_BASE + 'prompt-demo.mp4',
+      poster: 'assets/video-demo-poster.webp',
+      desc: '6 阶段 Multi-Agent（意图理解—导演规划—RAG 100+—主笔初写—10 维审片—重写）生成的影视级 AIGC 成片实录。'
+    },
+    tour: {
+      title: '《影视级提示词大师》产品全流程实操演示视频',
+      src: MEDIA_BASE + 'prompt-tour.mp4',
+      poster: 'assets/video-tour-poster.webp',
+      desc: '实机操作演示从自然语言输入到高质量影视提示词交付完整闭环（30 组评测抽卡 3.5→1.5 次，产能 +133.33%）。'
+    }
+  };
+  const vModal = document.getElementById('video-modal'), vPlayer = document.getElementById('vid-player');
+  document.querySelectorAll('[data-video]').forEach(btn => {
+    btn.onclick = () => {
+      const v = VIDEOS[btn.dataset.video]; if (!v) return;
+      document.getElementById('vid-title').textContent = v.title;
+      document.getElementById('vid-desc').textContent = v.desc;
+      vPlayer.poster = v.poster; vPlayer.src = v.src;
+      if (!vModal.open) vModal.showModal();
+      vPlayer.play().catch(() => {});
+    };
+  });
+  function closeVideo() { vPlayer.pause(); vPlayer.removeAttribute('src'); vPlayer.load(); vModal.close(); }
+  document.getElementById('vid-close').onclick = closeVideo;
+  vModal.addEventListener('click', e => { if (e.target === vModal) closeVideo(); });
+  vModal.addEventListener('cancel', closeVideo);
+
+  // Subtle starlight particle canvas (disabled if prefers-reduced-motion)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const canvas = document.getElementById('particles-canvas'), ctx = canvas.getContext('2d');
+    let w = 0, h = 0;
+    const resize = () => { w = canvas.width = innerWidth; h = canvas.height = innerHeight; };
+    resize(); addEventListener('resize', resize);
+    const pts = Array.from({length: 72}, (_, i) => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28,
+      r: Math.random() * 1.6 + 0.5, a: Math.random() * 0.42 + 0.1,
+      cyan: i % 3 === 0
+    }));
+    (function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        p.x = (p.x + p.vx + w) % w; p.y = (p.y + p.vy + h) % h;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.cyan ? `rgba(123,226,255,${p.a})` : `rgba(226,184,120,${p.a})`;
+        ctx.fill();
+      }
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, d = Math.hypot(dx, dy);
+          if (d < 125) {
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y);
+            ctx.strokeStyle = `rgba(123,226,255,${0.065 * (1 - d / 125)})`;
+            ctx.lineWidth = 0.6; ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    })();
+  }
+
+  // Pointer glow, reveal observer, nav active state & mobile menu
+  document.addEventListener('mousemove', e => {
+    const o = document.getElementById('glossyOverlay');
+    if (o) { o.style.setProperty('--mx', e.clientX + 'px'); o.style.setProperty('--my', e.clientY + 'px'); }
+  }, {passive: true});
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
+  }, {threshold: 0.06, rootMargin: '0px 0px -24px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < innerHeight * 1.1) el.classList.add('visible');
+    });
+  }, 120);
+
+  const nav = document.getElementById('navbar'), links = document.querySelectorAll('.nav-links a');
+  const secs = document.querySelectorAll('section[id]');
+  addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', scrollY > 36);
+    let cur = 'home';
+    secs.forEach(s => { if (scrollY >= s.offsetTop - 160) cur = s.id; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  }, {passive: true});
+
+  const toggle = document.getElementById('menuToggle'), navList = document.getElementById('navLinks');
+  toggle.onclick = () => navList.classList.toggle('open');
+  links.forEach(a => a.onclick = () => navList.classList.remove('open'));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Dependencies & OS
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Private / oversized raw local workspace assets (NEVER commit to public GitHub)
+*.docx
+*.pdf
+*.pptx
+*.mov
+*.numbers
+src/media/
+提示词大师效果演示视频.mp4
+drprompt-tour.mp4
+闫子奇-3D个人介绍片-1080p.mp4
+抖音主页（新）.png
