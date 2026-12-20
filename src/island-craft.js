@@ -40,8 +40,9 @@ const waterFrag = `
     vec3 col = mix(deepCol, shallowCol, ripple * 0.58 + shore * 0.32);
 
     // Warm shimmering moonlight & golden lantern specular reflections on wave crests
-    float spec = pow(clamp(w1 * w2 * 1.38, 0.0, 1.0), 5.5);
-    float streak = exp(-pow(abs(vUv.y - 0.52 + (w1 - 0.5) * 0.16) / 0.12, 2.0)) * pow(w2, 3.0);
+    float spec = pow(clamp(w1 * w2 * 1.38, 0.0001, 1.0), 5.5);
+    float st = (vUv.y - 0.52 + (w1 - 0.5) * 0.16) / 0.12;
+    float streak = exp(-(st * st)) * (w2 * w2 * w2);
     col += glintCol * (spec * 0.95 + streak * 0.42);
     col += vec3(0.55, 0.85, 0.98) * shore * 0.18;
 

@@ -42,7 +42,7 @@ const plateFragment = `
   float mountainRidge(float x, float freq, float seed) {
     float h = 0.0;
     h += abs(sin(x * freq + seed)) * 0.52;
-    h += pow(max(0.0, 1.0 - abs(sin(x * freq * 1.73 + seed * 2.1))), 1.7) * 0.34;
+    h += pow(max(0.0001, 1.0 - abs(sin(x * freq * 1.73 + seed * 2.1))), 1.7) * 0.34;
     h += fbm(vec2(x * freq * 2.8 + seed, seed)) * 0.28;
     return h;
   }
@@ -111,7 +111,8 @@ const plateFragment = `
 
     // Subtle dark mist ribbon
     float mist3 = fbm(vec2(panX * 2.1 + clock * 0.022, y * 7.5 + 1.4));
-    col = mix(col, vec3(0.07, 0.14, 0.21), smoothstep(0.45, 0.80, mist3) * exp(-pow((y - 0.28) / 0.08, 2.0)) * 0.24);
+    float m3y = (y - 0.28) / 0.08;
+    col = mix(col, vec3(0.07, 0.14, 0.21), smoothstep(0.45, 0.80, mist3) * exp(-(m3y * m3y)) * 0.24);
 
     // Layer 3 (Mid-far dark mountain ridges + distant warm town lights along lower slopes)
     float r3 = 0.18 + mountainRidge(panX * 0.92 + 2.4, 1.8, 3.7) * 0.26;
@@ -129,7 +130,8 @@ const plateFragment = `
 
     // Quiet low valley haze carrying a hint of warm reflected lantern glow
     float mist2 = fbm(vec2(panX * 2.6 - clock * 0.030, y * 8.5 + 4.1));
-    col = mix(col, vec3(0.09, 0.13, 0.18), smoothstep(0.42, 0.78, mist2) * exp(-pow((y - 0.19) / 0.07, 2.0)) * 0.28);
+    float m2y = (y - 0.19) / 0.07;
+    col = mix(col, vec3(0.09, 0.13, 0.18), smoothstep(0.42, 0.78, mist2) * exp(-(m2y * m2y)) * 0.28);
 
     // Layer 2 (Near velvet-black mountain foothills filled with glowing warm amber "万家灯火")
     float r2 = 0.11 + mountainRidge(panX * 1.28 + 5.1, 2.1, 6.4) * 0.20;

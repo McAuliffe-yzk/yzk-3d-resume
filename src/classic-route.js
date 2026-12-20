@@ -118,9 +118,12 @@ const dynamicRiverFragment = `
     if (env < 0.004) discard;
 
     float edge = 1.0 - smoothstep(0.48, 1.0, lane);
-    float rail = exp(-pow(abs(lane - 0.58) / 0.11, 2.0));
-    float center = exp(-pow(lane / 0.16, 2.0));
-    float surge = exp(-pow((u - headU) / 0.06, 2.0));
+    float rt = (lane - 0.58) / 0.11;
+    float ct = lane / 0.16;
+    float st = (u - headU) / 0.06;
+    float rail = exp(-(rt * rt));
+    float center = exp(-(ct * ct));
+    float surge = exp(-(st * st));
 
     float wave1 = fract(u * 18.0 - clock * 2.1);
     float wave2 = fract(u * 32.0 - clock * 3.4 + 0.4);
@@ -136,7 +139,7 @@ const dynamicRiverFragment = `
 
     if (halo > 0.5) {
       col = mix(cyanTint, warmGold, 0.30 * surge) * (0.46 + 0.44 * surge);
-      alpha = 0.24 * pow(max(0.0, 1.0 - lane), 1.55) * env;
+      alpha = 0.24 * pow(max(0.0001, 1.0 - lane), 1.55) * env;
     }
     gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
     #include <colorspace_fragment>

@@ -480,13 +480,14 @@ export function createAvatar(T) {
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: `varying vec2 vUv; uniform float clock; uniform float intensity;
       void main() {
-        float along = vUv.y;
+        float along = clamp(vUv.y, 0.0001, 1.0);
         float across = abs(vUv.x - 0.5) * 2.0;
-        float core = exp(-pow(across / (0.28 + (1.0 - along) * 0.45), 2.0));
+        float ct = across / (0.28 + (1.0 - along) * 0.45);
+        float core = exp(-(ct * ct));
         float wave = 0.72 + 0.28 * sin(along * 18.0 - clock * 14.0);
         vec3 col = mix(vec3(0.32, 0.80, 1.0), vec3(0.94, 0.99, 1.0), pow(along, 1.6) * core);
         float a = core * pow(along, 1.15) * (1.0 - smoothstep(0.92, 1.0, along)) * wave * intensity * 0.88;
-        gl_FragColor = vec4(col, a);
+        gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));
         #include <colorspace_fragment>
       }`
   });
@@ -513,9 +514,10 @@ export function createAvatar(T) {
         float along = 1.0 - vUv.y; // 0 at shoulders, 1 at trailing tail
         float across = abs(vUv.x - 0.5) * 2.0;
         float silk = (1.0 - smoothstep(0.35, 1.0, across)) * smoothstep(0.0, 0.14, along) * (1.0 - smoothstep(0.55, 1.0, along));
-        float edgeGlow = exp(-pow((across - 0.65) / 0.22, 2.0)) * 0.45;
+        float eg = (across - 0.65) / 0.22;
+        float edgeGlow = exp(-(eg * eg)) * 0.45;
         vec3 col = mix(vec3(0.46, 0.88, 1.0), vec3(0.92, 0.99, 1.0), edgeGlow + (1.0 - along) * 0.35);
-        gl_FragColor = vec4(col, silk * 0.56);
+        gl_FragColor = vec4(col, clamp(silk * 0.56, 0.0, 1.0));
         #include <colorspace_fragment>
       }`
   });

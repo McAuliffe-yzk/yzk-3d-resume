@@ -19,8 +19,15 @@ const brightFrag = `
   uniform float threshold;
   uniform float knee;
   varying vec2 vUv;
+  vec3 safeHDR(vec3 c) {
+    return vec3(
+      (c.r >= 0.0 && c.r < 32.0) ? c.r : 0.0,
+      (c.g >= 0.0 && c.g < 32.0) ? c.g : 0.0,
+      (c.b >= 0.0 && c.b < 32.0) ? c.b : 0.0
+    );
+  }
   void main() {
-    vec3 col = texture2D(tScene, vUv).rgb;
+    vec3 col = safeHDR(texture2D(tScene, vUv).rgb);
     float br = max(col.r, max(col.g, col.b));
     float rq = clamp(br - threshold + knee, 0.0, 2.0 * knee);
     rq = (rq * rq) / (4.0 * knee + 1e-5);
@@ -58,9 +65,17 @@ const compositeFrag = `
     return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
   }
 
+  vec3 safeHDR(vec3 c) {
+    return vec3(
+      (c.r >= 0.0 && c.r < 32.0) ? c.r : 0.0,
+      (c.g >= 0.0 && c.g < 32.0) ? c.g : 0.0,
+      (c.b >= 0.0 && c.b < 32.0) ? c.b : 0.0
+    );
+  }
+
   void main() {
-    vec3 base = texture2D(tScene, vUv).rgb;
-    vec3 bloom = texture2D(tBloomA, vUv).rgb * 0.55 + texture2D(tBloomB, vUv).rgb * 0.72;
+    vec3 base = safeHDR(texture2D(tScene, vUv).rgb);
+    vec3 bloom = safeHDR(texture2D(tBloomA, vUv).rgb) * 0.55 + safeHDR(texture2D(tBloomB, vUv).rgb) * 0.72;
     vec3 hdr = (base + bloom * bloomStrength) * exposure;
     vec3 col = acesFilm(hdr);
 
