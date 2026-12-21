@@ -28,7 +28,7 @@ const audio = createAudio();
 
 let progress = linkedStage(), stage = progress, selection = null, flight = null, touring = false, tourDue = 0;
 let yaw = 0, pitch = 0, zoom = 1, goalYaw = 0, goalPitch = 0, goalZoom = 1, world = null, worldState = 'new', marks = [];
-let overview = 0, goalOverview = overview, lastHint = '';
+let overview = 0, goalOverview = overview, onAscension = false, lastHint = '';
 let filmStep = 0, outfitMode = 0, pendingSelect = null;
 let lastMapDraw = -Infinity, lastFrame = 0, clock = 0, tipId = '', drag = null, wheelSum = 0, wheelTime = 0, wheelLock = 0;
 let focusEntries = [], focusStage = -1, lastPointPos = '', lastKeyboard = null;
@@ -133,15 +133,77 @@ function setChapter(n) {
 
 function updateHint() {
   const hint = flight
-    ? '正在前往 ' + stages[flight.to].title
-    : (coarse.matches ? '拖动环看 · 轻触岛上物件' : '拖动环看 · 点物件探索 · 滚轮切换岛屿');
+    ? (flight.kind === 'ascend' ? '正在御剑登临 凌云飞升台' : '正在前往 ' + stages[flight.to].title)
+    : onAscension
+      ? '拖动环瞰六岛星环 · 点击下方任意岛屿御剑直降'
+      : (coarse.matches ? '拖动环看 · 轻触岛上物件' : '拖动环看 · 点物件探索 · 滚轮切换岛屿');
   if (lastHint !== hint) { $('hint').textContent = hint; lastHint = hint; }
 }
 
-function approachIsland() { goalOverview = 0; updateHint(); }
+const ascPinsEl = $('ascension-pins');
+const ascPinButtons = stages.map((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'asc-pin';
+  const idx = document.createElement('i'); idx.textContent = '0' + (i + 1);
+  const name = document.createElement('span'); name.textContent = s.title;
+  b.append(idx, name);
+  b.onclick = () => go(i);
+  ascPinsEl.append(b);
+  return b;
+});
+
+function syncAscensionUI() {
+  const btn = $('toggle-ascension'), lbl = $('ascension-label');
+  btn.setAttribute('aria-pressed', String(onAscension));
+  lbl.textContent = onAscension ? '返回岛屿' : '飞升台';
+  site.dataset.view = onAscension ? 'ascension' : 'island';
+  ascPinsEl.hidden = !onAscension || !!flight;
+  if (onAscension) {
+    $('period').textContent = '全景俯瞰';
+    $('place').textContent = '凌云飞升台 · 六岛星环';
+    $('display-title').textContent = 'Ascension.';
+    $('chapter-title').textContent = '凌云飞升台';
+    $('count').textContent = '六岛全景 · 点击直降';
+    $('chapter-logo').hidden = true;
+    $('studio-cue').hidden = true;
+    buttons.forEach(b => b.removeAttribute('aria-current'));
+  } else {
+    focusStage = -1;
+    setChapter(stage);
+  }
+  updateHint();
+}
+
+function toggleAscension(instant = false) {
+  if (flight) return;
+  if (gallery.open) gallery.close();
+  if (lightbox.open) lightbox.close();
+  if (recruiter.open) recruiter.close();
+  if (portfolio2d.open) close2D();
+  if (sheet.open) sheet.close();
+  if ($('chart').open) $('chart').close();
+  closeNote(); hideTip(); showTour(false); pressed.clear();
+  if (onAscension) {
+    go(stage);
+    return;
+  }
+  audio.unlock(); audio.flightStart();
+  goalYaw = 0; goalPitch = 0; goalZoom = 1;
+  if (instant || reduced.matches) {
+    onAscension = true; overview = goalOverview = 1; flight = null;
+    syncAscensionUI(); ensureWorld();
+    return;
+  }
+  flight = {kind: 'ascend', from: stage, to: stage, start: performance.now(), duration: 2150, u: 0};
+  goalOverview = 1; updateHint(); ensureWorld();
+}
+
+function approachIsland() { if (!onAscension) goalOverview = 0; updateHint(); }
 function resetOverview() {
   if (flight) return;
-  closeNote(); showTour(false); goalYaw = goalPitch = 0; goalZoom = 1; goalOverview = 0; updateHint();
+  closeNote(); showTour(false); goalYaw = goalPitch = 0; goalZoom = 1;
+  if (!onAscension) goalOverview = 0;
+  updateHint();
 }
 function showTour(on) {
   touring = on; $('tour').setAttribute('aria-pressed', String(on));
@@ -254,7 +316,7 @@ function hideTip() {
 }
 
 function objectAt(x, y) {
-  if (flight || gallery.open || sheet.open || $('chart').open || lightbox.open || recruiter.open || portfolio2d.open) return null;
+  if (flight || onAscension || gallery.open || sheet.open || $('chart').open || lightbox.open || recruiter.open || portfolio2d.open) return null;
   const precise = currentMap().pick(x, y, stage);
   if (precise) return precise;
   if (stage === 2) {
@@ -278,7 +340,7 @@ function hover(x, y) {
   let label = hoverObjId ? obj.name : '';
   if (!label && !flight) {
     const island = currentMap().pickIsland?.(x, y);
-    if (island != null && island !== stage) label = '飞往 ' + stages[island].title;
+    if (island != null && (onAscension || island !== stage)) label = '御剑直飞 · ' + stages[island].title;
     else if (island === stage && overview > .45) label = '进入 ' + stages[island].title;
   }
   if (!label) { hideTip(); return; }
@@ -325,6 +387,17 @@ function go(n, byTour = false) {
   if (portfolio2d.open) close2D();
   n = clamp(n, 0, MAX_STAGE); if (!byTour) showTour(false); if (sheet.open) sheet.close(); if ($('chart').open) $('chart').close();
   closeNote(); hideTip(); pressed.clear();
+  if (onAscension) {
+    onAscension = false;
+    ascPinsEl.hidden = true;
+    site.dataset.view = 'island';
+    $('toggle-ascension').setAttribute('aria-pressed', 'false');
+    $('ascension-label').textContent = '飞升台';
+    audio.flightStart();
+    flight = {kind: 'descend', from: stage, to: n, start: performance.now(), duration: reduced.matches ? 0 : 2250, u: 0};
+    writeHash(n); goalOverview = 0; updateHint(); lastKeyboard = null; goalYaw = 0; goalPitch = 0; goalZoom = 1; ensureWorld();
+    return;
+  }
   if (Math.abs(n - progress) < .0001) {
     if (flight) currentMap().settle();
     progress = n; flight = null; approachIsland(); writeHash(n); return;
@@ -341,7 +414,7 @@ function go(n, byTour = false) {
 function onWheel(e) {
   if (gallery.open || sheet.open || $('chart').open || lightbox.open || recruiter.open || portfolio2d.open || note.contains(e.target) || filmstrip.contains(e.target)) return;
   e.preventDefault();
-  if (e.ctrlKey) { goalZoom = clamp(goalZoom * Math.exp(-e.deltaY * .01), .72, 1.8); return; }
+  if (e.ctrlKey || onAscension) { goalZoom = clamp(goalZoom * Math.exp(-e.deltaY * .0028), .78, 1.65); return; }
   const now = performance.now(), raw = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
   if (now - wheelTime > 180 || Math.sign(raw) !== Math.sign(wheelSum)) wheelSum = 0; wheelTime = now;
   if (now < wheelLock || flight) return;
@@ -363,7 +436,8 @@ function routeTap(x, y, touch = false, pressedId = null) {
   }
   if (id) { select(id); return; }
   const map = currentMap(), island = map.pickIsland?.(x, y);
-  if (island != null && island !== stage) { go(island); return; }
+  if (island != null && (onAscension || island !== stage)) { go(island); return; }
+  if (onAscension) return;
   if (island === stage && overview > .35) { approachIsland(); closeNote(); showTour(false); return; }
   closeNote(); showTour(false); map.walkGround(x, y);
 }
@@ -396,7 +470,7 @@ window.addEventListener('hashchange', () => go(linkedStage()));
 window.addEventListener('keydown', e => {
   if (gallery.open || sheet.open || $('chart').open || lightbox.open || recruiter.open || portfolio2d.open || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toLowerCase();
-  if (k === 'escape') { closeNote(true); hideTip(); return; }
+  if (k === 'escape') { if (onAscension) { go(stage); return; } closeNote(true); hideTip(); return; }
   if (['w', 'a', 's', 'd'].includes(k)) {
     e.preventDefault(); pressed.add(k);
     if (!e.repeat) { approachIsland(); closeNote(); showTour(false); }
@@ -413,6 +487,7 @@ $('close-note').onclick = () => closeNote(true);
 $('zoom-in').onclick = () => { goalZoom = clamp(goalZoom * 1.16, .72, 1.8); };
 $('zoom-out').onclick = () => { goalZoom = clamp(goalZoom / 1.16, .72, 1.8); };
 $('home-view').onclick = resetOverview;
+$('toggle-ascension').onclick = () => toggleAscension(false);
 $('tour').onclick = () => {
   if (touring) { showTour(false); return; }
   closeNote(); showTour(true); if (stage === MAX_STAGE) go(0, true); tourDue = performance.now() + 3200;
@@ -580,30 +655,49 @@ function frame(now) {
   clock += dt;
   if (flight) {
     const t = flight.duration ? clamp((now - flight.start) / flight.duration, 0, 1) : 1;
-    const ramp = .09;
-    const phase = t < ramp ? t * t / (2 * ramp) : t > 1 - ramp ? 1 - ramp - (1 - t) * (1 - t) / (2 * ramp) : t - ramp / 2;
-    progress = flight.trip ? flight.trip.sample(t) : flight.from + (flight.to - flight.from) * phase / (1 - ramp);
-    if (t === 1) {
-      const landed = flight.to;
-      progress = landed; currentMap().settle(); flight = null; audio.flightLand();
-      if (touring) tourDue = now + 3200;
-      if (pendingSelect && pendingSelect.stage === landed) {
-        const targetId = pendingSelect.id;
-        pendingSelect = null;
-        setChapter(landed);
-        setTimeout(() => { if (!flight && stage === landed) select(targetId); }, 220);
+    if (flight.kind === 'ascend') {
+      flight.u = t;
+      overview = ease(t);
+      if (t === 1) {
+        onAscension = true; overview = goalOverview = 1; flight = null; audio.flightLand();
+        syncAscensionUI();
+      }
+    } else if (flight.kind === 'descend') {
+      flight.u = t;
+      overview = 1 - ease(t);
+      progress = flight.to;
+      if (t === 1) {
+        const landed = flight.to;
+        progress = landed; currentMap().settle(); overview = goalOverview = 0; flight = null; audio.flightLand();
+        focusStage = -1; setChapter(landed);
+        if (pendingSelect && pendingSelect.stage === landed) {
+          const targetId = pendingSelect.id; pendingSelect = null;
+          setTimeout(() => { if (!flight && stage === landed) select(targetId); }, 220);
+        }
+      }
+    } else {
+      const ramp = .09;
+      const phase = t < ramp ? t * t / (2 * ramp) : t > 1 - ramp ? 1 - ramp - (1 - t) * (1 - t) / (2 * ramp) : t - ramp / 2;
+      progress = flight.trip ? flight.trip.sample(t) : flight.from + (flight.to - flight.from) * phase / (1 - ramp);
+      if (t === 1) {
+        const landed = flight.to;
+        progress = landed; currentMap().settle(); flight = null; audio.flightLand();
+        if (touring) tourDue = now + 3200;
+        if (pendingSelect && pendingSelect.stage === landed) {
+          const targetId = pendingSelect.id;
+          pendingSelect = null;
+          setChapter(landed);
+          setTimeout(() => { if (!flight && stage === landed) select(targetId); }, 220);
+        }
       }
     }
   }
-  if (touring && !flight && now >= tourDue) { if (stage >= MAX_STAGE) showTour(false); else go(stage + 1, true); }
+  if (touring && !flight && !onAscension && now >= tourDue) { if (stage >= MAX_STAGE) showTour(false); else go(stage + 1, true); }
   const nearest = flight
-    ? (Math.abs(progress - flight.to) < Math.abs(flight.to - flight.from) * 0.25 ? flight.to : Math.round(flight.from))
+    ? (flight.kind ? (flight.kind === 'descend' ? flight.to : flight.from) : (Math.abs(progress - flight.to) < Math.abs(flight.to - flight.from) * 0.25 ? flight.to : Math.round(flight.from)))
     : Math.round(progress);
-  if (stage !== nearest) setChapter(nearest);
-  if (flight) {
-    const travelled = Math.abs(progress - flight.from);
-    overview = flight.overviewFrom * (1 - ease(clamp(travelled / .40, 0, 1)));
-  } else {
+  if (!onAscension && stage !== nearest) setChapter(nearest);
+  if (!flight) {
     overview += (goalOverview - overview) * (reduced.matches ? 1 : 1 - Math.exp(-dt * 4.4));
     if (Math.abs(overview - goalOverview) < .001) overview = goalOverview;
   }
@@ -611,7 +705,7 @@ function frame(now) {
   const smooth = reduced.matches ? 1 : 1 - Math.exp(-dt * 10);
   yaw += (goalYaw - yaw) * smooth; pitch += (goalPitch - pitch) * smooth; zoom += (goalZoom - zoom) * smooth;
   const dx = Number(pressed.has('d')) - Number(pressed.has('a')), dz = Number(pressed.has('s')) - Number(pressed.has('w'));
-  if (!flight && (dx || dz)) currentMap().moveActor(dx, dz, dt);
+  if (!flight && !onAscension && (dx || dz)) currentMap().moveActor(dx, dz, dt);
   if (now - lastMapDraw >= (flight ? 12 : 30) || !marks.length) {
     lastMapDraw = now;
     try { marks = currentMap().render(progress, yaw, pitch, zoom, clock, selection, flight, overview) || []; }
@@ -620,6 +714,19 @@ function frame(now) {
       world.renderer.domElement.remove(); world = null; worldState = 'failed'; syncLayers();
       marks = still.render(progress, yaw, pitch, zoom, clock, selection, flight, overview);
     }
+    if (onAscension && !flight) {
+      const im = currentMap().getIslandMarks?.() || [];
+      ascPinsEl.hidden = im.length === 0;
+      const byIdx = new Map(im.map(m => [m.index, m]));
+      ascPinButtons.forEach((b, i) => {
+        const m = byIdx.get(i);
+        if (m && m.x > 30 && m.x < innerWidth - 30 && m.y > 68 && m.y < innerHeight - 86) {
+          b.hidden = false; b.style.left = m.x + 'px'; b.style.top = m.y + 'px';
+        } else {
+          b.hidden = true;
+        }
+      });
+    }
   }
   if (selection) { const pt = notePoint(selection.id); if (pt) placeNote(pt); }
   focusLabels();
@@ -627,7 +734,7 @@ function frame(now) {
 
 globalThis.__ATLAS_DEBUG__ = {
   get world() { return world; },
-  go, select, setChapter, gallery, open2D, close2D,
+  go, select, setChapter, gallery, open2D, close2D, toggleAscension,
   setOutfit: m => { outfitMode = m; currentMap().setOutfitOverride?.(m === 0 ? null : m - 1); }
 };
 

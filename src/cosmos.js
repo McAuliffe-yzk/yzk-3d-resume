@@ -198,47 +198,6 @@ const dustFragment = `
   }
 `;
 
-// Flowing blue-white Time River & Jianlai sword-mist particles across the 6-island mountain valley
-const streamVertex = `
-  attribute float phase;
-  attribute float radius;
-  attribute float speed;
-  attribute float psize;
-  attribute vec3 col;
-  uniform float clock;
-  uniform float density;
-  varying vec3 vCol;
-  varying float vAlpha;
-  void main() {
-    float t = fract(phase + clock * speed);
-    vec3 p = mix(vec3(28.0, 14.0, 30.0), vec3(-265.0, -56.0, -296.0), t);
-    float swirl = phase * 31.4159 + clock * 0.42;
-    p.x += cos(swirl) * radius + sin(t * 11.0 + clock * 0.24) * 10.0;
-    p.y += sin(swirl * 1.25) * radius * 0.48 + cos(t * 7.0) * 4.5;
-    p.z += sin(swirl) * radius * 0.72;
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    gl_Position = projectionMatrix * mv;
-    float distScale = clamp(96.0 / max(8.0, -mv.z), 0.7, 3.6);
-    gl_PointSize = psize * density * distScale;
-    vCol = col;
-    float fade = smoothstep(0.0, 0.10, t) * (1.0 - smoothstep(0.90, 1.0, t));
-    vAlpha = fade * (0.50 + 0.50 * sin(clock * 2.5 + phase * 38.0));
-  }
-`;
-const streamFragment = `
-  varying vec3 vCol;
-  varying float vAlpha;
-  void main() {
-    vec2 p = (gl_PointCoord - 0.5) * 2.0;
-    float r = dot(p, p);
-    float core = exp(-5.4 * r);
-    float halo = exp(-1.6 * r) * 0.40;
-    float a = (core + halo) * (1.0 - smoothstep(0.75, 1.0, r)) * vAlpha;
-    gl_FragColor = vec4(vCol * (1.0 + core * 0.55), a);
-    #include <colorspace_fragment>
-  }
-`;
-
 function rng(seed) {
   let value = seed;
   return () => {
@@ -247,21 +206,23 @@ function rng(seed) {
   };
 }
 
-function starShell(T, index) {
-  const random = rng(2801 + index * 883);
-  const count = [1800, 950, 520][index];
-  const radius = [380, 175, 92][index];
+function starShell(T) {
+  const random = rng(2801);
+  // Restrained, ultra-clean high-altitude celestial starfield (zero noisy confetti near islands!)
+  const count = 380;
+  const radius = 420;
   const positions = new Float32Array(count * 3), tones = new Float32Array(count * 3);
   const sizes = new Float32Array(count), flux = new Float32Array(count);
-  const palette = [[.66, .89, 1.0], [.90, .97, 1.0], [.48, .80, 1.0], [.80, .94, 1.0], [1.0, .98, .92]];
+  const palette = [[.76, .91, 1.0], [.93, .97, 1.0], [.62, .84, 1.0], [1.0, .96, .88]];
   for (let i = 0; i < count; i++) {
-    const z = 0.08 + 0.92 * random(), longitude = random() * Math.PI * 2; // stars primarily above mountain horizon
-    const r = radius * (.76 + .48 * random()), ring = Math.sqrt(Math.max(0, 1 - z * z)) * r;
+    // Strictly in the upper celestial dome well above the mountain horizon
+    const z = 0.28 + 0.72 * random(), longitude = random() * Math.PI * 2;
+    const r = radius * (.86 + .28 * random()), ring = Math.sqrt(Math.max(0, 1 - z * z)) * r;
     positions.set([Math.cos(longitude) * ring, z * r, Math.sin(longitude) * ring], i * 3);
     tones.set(palette[Math.floor(random() * palette.length)], i * 3);
-    const strength = random() ** 2;
-    sizes[i] = 1.05 + index * .20 + strength * (1.8 + index * .26);
-    flux[i] = .16 + strength * (.58 + index * .08);
+    const strength = random() ** 2.6;
+    sizes[i] = 0.72 + strength * 1.15;
+    flux[i] = .12 + strength * .38;
   }
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position', new T.BufferAttribute(positions, 3));
@@ -271,50 +232,8 @@ function starShell(T, index) {
   return geometry;
 }
 
-function buildTimeRiverParticles(T) {
-  const random = rng(9173);
-  const count = 2800;
-  const positions = new Float32Array(count * 3);
-  const phase = new Float32Array(count);
-  const radius = new Float32Array(count);
-  const speed = new Float32Array(count);
-  const psize = new Float32Array(count);
-  const col = new Float32Array(count * 3);
-  const palette = [
-    [1.0, 0.78, 0.40], // Warm Lantern Gold
-    [1.0, 0.66, 0.28], // Deep Amber Hearthlight
-    [0.54, 0.86, 1.0], // Quiet Moon Cyan
-    [0.92, 0.96, 1.0], // Pale Silver Starlight
-    [1.0, 0.86, 0.56]  // Soft Firefly Gold
-  ];
-  for (let i = 0; i < count; i++) {
-    phase[i] = random();
-    radius[i] = 5.0 + (random() ** 1.35) * 48.0;
-    speed[i] = 0.005 + random() * 0.014;
-    psize[i] = 1.5 + (random() ** 2) * 3.6;
-    col.set(palette[Math.floor(random() * palette.length)], i * 3);
-  }
-  const geo = new T.BufferGeometry();
-  geo.setAttribute('position', new T.BufferAttribute(positions, 3));
-  geo.setAttribute('phase', new T.BufferAttribute(phase, 1));
-  geo.setAttribute('radius', new T.BufferAttribute(radius, 1));
-  geo.setAttribute('speed', new T.BufferAttribute(speed, 1));
-  geo.setAttribute('psize', new T.BufferAttribute(psize, 1));
-  geo.setAttribute('col', new T.BufferAttribute(col, 3));
-  const mat = new T.ShaderMaterial({
-    uniforms: {clock: {value: 0}, density: {value: 1.5}},
-    vertexShader: streamVertex,
-    fragmentShader: streamFragment,
-    transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false
-  });
-  const pts = new T.Points(geo, mat);
-  pts.frustumCulled = false;
-  pts.renderOrder = -1;
-  return {pts, mat};
-}
-
 export function buildCosmos(T, scene) {
-  const sky = new T.Group(); sky.name = 'Jianlai Ink-Mountain Cosmos'; scene.add(sky);
+  const sky = new T.Group(); sky.name = 'Nocturnal Ink-Mountain Cosmos'; scene.add(sky);
   const fieldUniforms = {
     fieldShift: {value: new T.Vector2(0, 0)},
     clock: {value: 0},
@@ -329,24 +248,18 @@ export function buildCosmos(T, scene) {
   );
   backdrop.frustumCulled = false; backdrop.renderOrder = -10; sky.add(backdrop);
 
-  const shells = [0, 1, 2].map(i => {
-    const mat = new T.ShaderMaterial({
-      uniforms: {
-        home: {value: new T.Vector3()},
-        parallax: {value: [.016, .048, .105][i]},
-        density: {value: 1.5},
-        viewportAspect: {value: 1.6}
-      },
-      vertexShader: dustVertex, fragmentShader: dustFragment,
-      transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false
-    });
-    const points = new T.Points(starShell(T, i), mat);
-    points.frustumCulled = false; points.renderOrder = -5 + i; sky.add(points);
-    return mat;
+  const starMat = new T.ShaderMaterial({
+    uniforms: {
+      home: {value: new T.Vector3()},
+      parallax: {value: .012},
+      density: {value: 1.25},
+      viewportAspect: {value: 1.6}
+    },
+    vertexShader: dustVertex, fragmentShader: dustFragment,
+    transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false
   });
-
-  const river = buildTimeRiverParticles(T);
-  sky.add(river.pts);
+  const stars = new T.Points(starShell(T), starMat);
+  stars.frustumCulled = false; stars.renderOrder = -5; sky.add(stars);
 
   const dir = new T.Vector3();
   let tAccum = 0, lastNow = 0;
@@ -360,13 +273,9 @@ export function buildCosmos(T, scene) {
       fieldUniforms.fieldShift.value.set(az * .085, el * .09);
       fieldUniforms.clock.value = tAccum;
       fieldUniforms.viewportAspect.value = camera.aspect || 1.6;
-      const density = Math.min(2, globalThis.devicePixelRatio || 1);
-      for (const m of shells) {
-        m.uniforms.density.value = density;
-        m.uniforms.viewportAspect.value = camera.aspect || 1.6;
-      }
-      river.mat.uniforms.clock.value = tAccum;
-      river.mat.uniforms.density.value = density;
+      const density = Math.min(1.6, globalThis.devicePixelRatio || 1);
+      starMat.uniforms.density.value = density;
+      starMat.uniforms.viewportAspect.value = camera.aspect || 1.6;
     }
   };
 }

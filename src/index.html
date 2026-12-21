@@ -30,6 +30,7 @@
     <a class="brand" href="#scu" aria-label="Yan Zikun，回到四川大学">Yan Zikun<span>.</span></a><span class="brand-rule" aria-hidden="true"></span><span class="edition">AI 产品 · 内容策略</span>
     <div class="tools">
       <button class="dossier recruiter-pill" id="open-recruiter" title="30秒面试官速览 · 岗位胜任力总览与一键直达验证"><i class="ico-bolt" aria-hidden="true"></i><span>面试官速览</span></button>
+      <button class="dossier ascension-pill" id="toggle-ascension" aria-pressed="false" title="御剑登临凌云飞升台 · 全景俯瞰六座岛屿并一键直降"><i class="ico-ascend" aria-hidden="true"></i><span id="ascension-label">飞升台</span></button>
       <button class="dossier portfolio-pill" id="open-2d" title="站内展开全新升级版 2D 精装作品集（支持反向直达 3D 岛屿）"><i class="ico-2d" aria-hidden="true"></i><span>2D 作品集</span></button>
       <button class="dossier" id="toggle-filmstrip" aria-pressed="true" title="展开/收起左侧个人摄影胶卷"><i class="ico-film" aria-hidden="true"></i><span>胶卷</span></button>
       <button class="dossier" id="toggle-sound" aria-pressed="true" title="开关舒缓古琴环境音与音效"><i class="ico-sound" aria-hidden="true"></i><span id="sound-label">音效</span></button>
@@ -69,6 +70,7 @@
     <div class="response"><i aria-hidden="true"></i><span id="fx-label"></span></div>
   </aside>
   <div id="focus-objects" aria-label="场景中的互动物件"></div>
+  <div id="ascension-pins" aria-label="飞升台俯瞰岛屿直达标牌" hidden></div>
   <div id="onboard-toast" hidden>
     <span>✦ 拖动环看岛屿 · 滚轮御剑自由飞行 · 点击建筑查看 KPI 与实录视频</span>
     <button type="button" id="close-onboard" aria-label="关闭提示">×</button>

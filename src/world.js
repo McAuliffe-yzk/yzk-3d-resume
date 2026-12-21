@@ -4,8 +4,10 @@ import {buildCosmos} from './cosmos.js';
 import {createFlight} from './flight.js';
 import {createTimeFlow} from './classic-route.js';
 import {departurePoints, planJourney, padFraction} from './trip.js';
-import {setVoyageCamera} from './voyage-camera.js';
+import {setVoyageCamera, setAscensionCamera} from './voyage-camera.js';
 import {buildDistantIsland} from './distant-island.js';
+import {buildAscensionTerrace} from './island-ascension.js';
+import {ascensionPosition, ascensionStandLocal} from './island-camera.js';
 import {createAvatar} from './avatar.js';
 import {walks, walkingSurface} from './walkways.js';
 import {createCinemaBloom} from './post-bloom.js';
@@ -36,9 +38,12 @@ export function createWorld(view, onStep = () => {}) {
   renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.96;
   const bloom = createCinemaBloom(renderer);
   const scene = new T.Scene(); scene.environment = studioEnvironment(renderer); scene.environmentIntensity = .28;
-  scene.fog = new T.FogExp2(0x050a16, .0076);
+  scene.fog = new T.FogExp2(0x050a16, .0040);
   const camera = new T.PerspectiveCamera(35, 1, .15, 1000);
   const cosmos = buildCosmos(T, scene);
+  const ascension = buildAscensionTerrace(T);
+  scene.add(ascension.group);
+  const ascensionSpot = new T.Vector3(...ascensionPosition).add(new T.Vector3(...ascensionStandLocal));
   const hemi = new T.HemisphereLight(0x6e98c8, 0x161d2a, .42);
   const key = new T.DirectionalLight(0xdce8fa, 1.18), rim = new T.DirectionalLight(0x6cc8f5, 1.48), fill = new T.DirectionalLight(0xffb86a, .26);
   key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
@@ -126,7 +131,8 @@ export function createWorld(view, onStep = () => {}) {
   const overviewCamera = camera.clone();
   const reduceMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const avatars = ports.map(p => ({p: p.clone(), heading: .29, desired: .29, route: [], walking: false, targetId: null, arrivedId: null, manual: 0}));
-  let lastStation = -1, azimuth = .44, aboard = false, navSign = 1;
+  let lastStation = -1, azimuth = .44, aboard = false, navSign = 1, lastOverview = 0;
+  let islandMarks = [];
   const travel = new T.Vector3(), desiredDir = new T.Vector3(), flightStart = new T.Vector3(), flightEnd = new T.Vector3();
 
   function interactive() { return Math.abs(lastP - Math.round(lastP)) < .001; }
@@ -162,7 +168,7 @@ export function createWorld(view, onStep = () => {}) {
     return !front || front.distance >= target.distance - .025 || front.object.userData.hitId === target.object.userData.hitId ? target.object.userData.hitId : null;
   }
   function pickIsland(x, y) {
-    if (!interactive() || !setRay(x, y)) return null;
+    if ((!interactive() && lastOverview < .5) || !setRay(x, y)) return null;
     let which = null, nearest = Infinity;
     for (let i = 0; i < islands.length; i++) {
       const model = islands[i]; if (!model || (!model.group.visible && !model.distant?.visible) || !raycaster.ray.intersectsSphere(model.bounds)) continue;
@@ -261,17 +267,21 @@ export function createWorld(view, onStep = () => {}) {
 
   function render(p, yaw, pitch, zoom, clock, selection, moving, overview = 0) {
     const frameDelta = Math.min(.09, Math.max(.001, clock - lastClock)); lastClock = clock;
-    const hasFlight = !!(moving && Math.abs(moving.to - moving.from) > 1e-5);
+    lastOverview = overview;
+    ascension.update(clock);
+
+    const ascKind = moving?.kind === 'ascend' || moving?.kind === 'descend' ? moving.kind : null;
+    const hasFlight = !!(ascKind || (moving && Math.abs(moving.to - moving.from) > 1e-5));
     const fromIdx = hasFlight ? clamp(Math.round(moving.from), 0, COUNT - 1) : clamp(Math.round(p), 0, COUNT - 1);
     const toIdx = hasFlight ? clamp(Math.round(moving.to), 0, COUNT - 1) : fromIdx;
-    const rawDirect = hasFlight ? clamp((p - moving.from) / (moving.to - moving.from), 0, 1) : 0;
-    const station = hasFlight ? (rawDirect < 0.5 ? fromIdx : toIdx) : fromIdx;
+    const rawDirect = ascKind ? clamp(moving.u ?? 0, 0, 1) : (hasFlight ? clamp((p - moving.from) / (moving.to - moving.from), 0, 1) : 0);
+    const station = ascKind === 'ascend' ? fromIdx : ascKind === 'descend' ? toIdx : (hasFlight ? (rawDirect < 0.5 ? fromIdx : toIdx) : fromIdx);
 
     if (Math.abs(p - lastP) > .65) { lastFocus = null; focusAmount = 0; }
     if (Math.abs(p - lastP) > .000002) navSign = Math.sign(p - lastP);
     lastP = p;
     load(station);
-    if (overview > .005) for (let i = 0; i < COUNT; i++) load(i);
+    if (overview > .005 || ascKind) for (let i = 0; i < COUNT; i++) load(i);
     if (hasFlight) { load(fromIdx); load(toIdx); }
 
     const width = view.clientWidth || 1, height = view.clientHeight || 1;
@@ -281,22 +291,43 @@ export function createWorld(view, onStep = () => {}) {
       renderer.setSize(w, h, false);
     }
     const narrow = w <= 740 && h > w;
-    setLight(fromIdx, toIdx, hasFlight ? eased(rawDirect) : 0);
+    setLight(fromIdx, toIdx, hasFlight && !ascKind ? eased(rawDirect) : 0);
+    // Clear high-altitude air on the Ascension Terrace so ALL 6 islands shine crisply below
+    scene.fog.density = mix(0.0040, 0.0012, clamp(overview, 0, 1));
 
     const onLand = !hasFlight;
-    const walkFrac = hasFlight ? (moving.trip?.walkFrac ?? 0) : 0;
-    const walkingToPad = hasFlight && walkFrac > 1e-4 && rawDirect < 0.04;
-    const u = hasFlight ? clamp((rawDirect - 0.04) / 0.96, 0, 1) : 0;
+    const onTerrace = onLand && overview > 0.5;
+    const walkFrac = hasFlight && !ascKind ? (moving.trip?.walkFrac ?? 0) : 0;
+    const walkingToPad = hasFlight && !ascKind && walkFrac > 1e-4 && rawDirect < 0.04;
+    const u = ascKind ? rawDirect : (hasFlight ? clamp((rawDirect - 0.04) / 0.96, 0, 1) : 0);
 
     const outfit = outfitOverride !== null && outfitOverride < COUNT ? outfitOverride : station;
     if (outfit !== lastStation) { actor.setOutfit(outfit); lastStation = outfit; }
 
     let activeFlight = null;
-    if (onLand) {
+    if (onTerrace) {
+      flyer.clear();
+      player.position.copy(ascensionSpot);
+      player.rotation.set(0, Math.PI, 0); // Facing North (-Z) overlooking all 6 islands!
+      actor.update(clock, 0, 0, 0, null);
+      onStep(frameDelta, false);
+    } else if (onLand) {
       flyer.clear(); tickGround(station, frameDelta, clock, selection);
     } else if (walkingToPad) {
       flyer.clear();
       poseOnPadRoute(fromIdx, clamp(rawDirect / 0.04, 0, 1), 1, clock, frameDelta);
+    } else if (ascKind === 'ascend') {
+      flightStart.copy(anchors[fromIdx]).add(ports[fromIdx]);
+      flightEnd.copy(ascensionSpot);
+      flyer.update({u, clock, dt: frameDelta, departure: flightStart, arrival: flightEnd, baseHeading: avatars[fromIdx].heading});
+      onStep(frameDelta, false);
+      activeFlight = {departure: flightStart, arrival: flightEnd, u};
+    } else if (ascKind === 'descend') {
+      flightStart.copy(ascensionSpot);
+      flightEnd.copy(anchors[toIdx]).add(ports[toIdx]);
+      flyer.update({u, clock, dt: frameDelta, departure: flightStart, arrival: flightEnd, baseHeading: Math.PI});
+      onStep(frameDelta, false);
+      activeFlight = {departure: flightStart, arrival: flightEnd, u};
     } else {
       flightStart.copy(anchors[fromIdx]).add(ports[fromIdx]);
       flightEnd.copy(anchors[toIdx]).add(ports[toIdx]);
@@ -322,14 +353,16 @@ export function createWorld(view, onStep = () => {}) {
       footShadow.material.uniforms.weight.value = .48 * contact; footShadow.scale.setScalar(1 + (1 - contact) * .33);
     }
     const mid = aboard ? Math.sin(Math.PI * u) ** 2 : 0;
-    if (!aboard) forward.copy(anchors[station]);
+    if (!aboard) forward.copy(onTerrace ? ascensionSpot : anchors[station]);
     else {
       forward.copy(player.position);
-      const settle = eased(clamp(Math.min(u, 1 - u) / .32, 0, 1));
-      forward.addScaledVector(ports[u < .5 ? fromIdx : toIdx], settle - 1);
+      if (!ascKind) {
+        const settle = eased(clamp(Math.min(u, 1 - u) / .32, 0, 1));
+        forward.addScaledVector(ports[u < .5 ? fromIdx : toIdx], settle - 1);
+      }
     }
     target.copy(forward); target.y += .76 + .21 * mid;
-    const closest = islands[station], pin = selection ? closest.landmarks.find(v => v.id === selection.id) : null;
+    const closest = islands[station], pin = !onTerrace && selection ? closest.landmarks.find(v => v.id === selection.id) : null;
     if (pin) {
       objectCenter.copy(anchors[station]).add(pin.p);
       if (!lastFocus) focusCenter.copy(objectCenter); else focusCenter.lerp(objectCenter, 1 - Math.exp(-frameDelta * 6));
@@ -337,16 +370,22 @@ export function createWorld(view, onStep = () => {}) {
     }
     focusAmount += (Number(!!pin) - focusAmount) * (1 - Math.exp(-frameDelta * 4.5));
     if (!pin && focusAmount < .001) { focusAmount = 0; lastFocus = null; }
-    if (lastFocus) target.lerp(focusCenter, focusAmount * .40);
-    const legDirection = hasFlight ? travel.subVectors(anchors[toIdx], anchors[fromIdx]) : travel.set(0, 0, -1);
-    const shot = setVoyageCamera(camera, overviewCamera, {width: w, height: h, yaw, pitch, zoom, overview, mid, u, direction: flyer.direction, legDirection, focus: focusAmount, focusTarget: target});
-    azimuth = shot.azimuth;
+    if (lastFocus && overview < 0.5) target.lerp(focusCenter, focusAmount * .40);
+
+    const legDirection = hasFlight ? travel.subVectors(flightEnd, flightStart) : travel.set(0, 0, -1);
+    const shot = setVoyageCamera(camera, overviewCamera, {width: w, height: h, yaw: overview > .01 ? 0 : yaw, pitch: overview > .01 ? 0 : pitch, zoom: overview > .01 ? 1 : zoom, overview, mid, u, direction: flyer.direction, legDirection, focus: focusAmount, focusTarget: target});
+    if (overview > 0.004) {
+      const ascShot = setAscensionCamera(camera, {width: w, height: h, yaw, pitch, zoom, blend: eased(clamp(overview, 0, 1))});
+      azimuth = ascShot.azimuth;
+    } else {
+      azimuth = shot.azimuth;
+    }
     // Update chiaroscuro protagonist follow light, active exhibit focus light, and 3D hover highlight light
-    heroLight.position.set(player.position.x, player.position.y + 2.35, player.position.z + 1.15);
+    heroLight.position.set(player.position.x, player.position.y + 2.35, player.position.z + (onTerrace ? -1.15 : 1.15));
     heroLight.intensity = aboard ? 6.8 : 5.2;
     focusLight.position.set(focusCenter.x, focusCenter.y + 2.1, focusCenter.z + 1.4);
-    focusLight.intensity = focusAmount * 5.8;
-    const hPin = !hasFlight && hoveredId ? closest.landmarks.find(v => v.id === hoveredId) : null;
+    focusLight.intensity = focusAmount * 5.8 * (1 - clamp(overview, 0, 1));
+    const hPin = !hasFlight && !onTerrace && hoveredId ? closest.landmarks.find(v => v.id === hoveredId) : null;
     if (hPin) hoverCenter.copy(anchors[station]).add(hPin.p);
     hoverAmount += (Number(!!hPin) - hoverAmount) * (1 - Math.exp(-frameDelta * 9.0));
     hoverLight.position.set(hoverCenter.x, hoverCenter.y + 0.9, hoverCenter.z + 0.85);
@@ -362,22 +401,31 @@ export function createWorld(view, onStep = () => {}) {
     }
 
     const screenMarks = [];
+    islandMarks = [];
     for (let i = 0; i < islands.length; i++) {
       const item = islands[i]; if (!item) continue;
       const inView = cameraFrustum.intersectsSphere(item.bounds);
       const hero = i === station;
       const nearFlight = aboard && (i === fromIdx || i === toIdx) && player.position.distanceTo(anchors[i]) < 28;
-      const full = hero || nearFlight || !item.distant;
+      // On the Ascension Terrace (overview > 0.05), keep ALL 6 islands at FULL crisp detail!
+      const full = overview > 0.05 || ascKind != null || hero || nearFlight || !item.distant;
       item.group.visible = inView && full; if (item.distant) item.distant.visible = inView && !full;
+      if (overview > 0.35 && !hasFlight) {
+        const labelPos = anchors[i].clone(); labelPos.y += 7.8;
+        projected.copy(labelPos).project(camera);
+        if (projected.z < 1 && projected.z > -1) {
+          islandMarks.push({index: i, x: (projected.x * .5 + .5) * w, y: (.5 - projected.y * .5) * h});
+        }
+      }
       if (!item.group.visible) continue;
       for (const run of item.ambient) run(clock, frameDelta);
       for (const lm of item.landmarks) {
-        const on = i === station && pin === lm && selection?.active;
-        const isHov = i === station && !hasFlight && hoveredId === lm.id && !on;
+        const on = i === station && pin === lm && selection?.active && !onTerrace;
+        const isHov = i === station && !hasFlight && !onTerrace && hoveredId === lm.id && !on;
         const targetAct = on ? 1.0 : (isHov ? 0.36 : 0.0);
         lm.activity += (targetAct - lm.activity) * (1 - Math.exp(-frameDelta * 6.5));
-        if (lm.run && (i === station || lm.activity > .002)) lm.run(lm.activity, clock, on ? selection : null);
-        if (i === station && !hasFlight && Math.abs(p - i) < .31) {
+        if (lm.run && (i === station || overview > 0.1 || lm.activity > .002)) lm.run(lm.activity, clock, on ? selection : null);
+        if (i === station && !hasFlight && !onTerrace && Math.abs(p - i) < .31) {
           const pos = lm.p.clone().add(anchors[i]); projected.copy(pos).project(camera);
           if (projected.z < 1 && projected.z > -1) {
             const ux = projected.x * .5 + .5, vy = .5 - projected.y * .5;
@@ -403,5 +451,6 @@ export function createWorld(view, onStep = () => {}) {
     const next = order.find(i => i >= 0 && i < COUNT && !islands[i]);
     if (next == null) return false; load(next); return true;
   }
-  return {render, renderer, scene, camera, pick, pickIsland, preload, prime: load, journey, settle, walkToObject, walkGround, moveActor, actorState, setOutfitOverride, setHovered};
+  function getIslandMarks() { return islandMarks; }
+  return {render, renderer, scene, camera, pick, pickIsland, preload, prime: load, journey, settle, walkToObject, walkGround, moveActor, actorState, setOutfitOverride, setHovered, getIslandMarks};
 }

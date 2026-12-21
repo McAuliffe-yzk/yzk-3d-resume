@@ -10,76 +10,37 @@ import {sampleFlight} from './flight.js';
 
 const homes = islandPositions.map(p => new T.Vector3(...p));
 
-// Atmospheric Nocturnal Cloud-Sea Layers + 260 Twinkling Warm Amber "万家灯火" Valley Lights
-// (Eliminated spiky low-poly 3D cones that broke immersion — smooth painterly depth now comes
-// seamlessly from multi-layer ink-wash sky ridges, volumetric mist strata, and valley hearthlights!)
-function addMountainPeaksAndValleyLights(parent) {
+// Soft deep-valley cloud-sea strata strictly beneath the islands (zero noisy mid-air floating orbs!)
+function addValleyMist(parent) {
   let seed = 881;
   const rng = () => ((seed = Math.imul(48271, seed) % 2147483647) >>> 0) / 4294967296;
-  const dummy = new T.Object3D();
-  const spanCount = homes.length - 1;
-
-  // Soft volumetric nocturnal sea-of-clouds wisps drifting below & between the floating islands
   const mistMat = new T.ShaderMaterial({
     transparent: true, depthWrite: false, side: T.DoubleSide, toneMapped: false,
     vertexShader: 'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: `varying vec2 vUv; void main(){
       vec2 p=(vUv-.5)*2.;
       float d=dot(p,p);
-      float a=exp(-2.6*d)*(1.-smoothstep(.58,1.,d))*.12;
-      gl_FragColor=vec4(.22,.36,.52,a);
+      float a=exp(-2.8*d)*(1.-smoothstep(.55,1.,d))*.07;
+      gl_FragColor=vec4(.20,.34,.50,a);
     }`
   });
   const mistGeo = new T.PlaneGeometry(1, 1);
   mistGeo.rotateX(-Math.PI / 2);
   const clouds = [];
-  for (let j = 0; j < 28; j++) {
-    const i = j % spanCount;
+  for (let j = 0; j < 14; j++) {
+    const i = j % homes.length;
     const cl = new T.Mesh(mistGeo, mistMat);
-    cl.position.copy(homes[i]).lerp(homes[i + 1], (j % 6) * 0.20);
-    cl.position.x += (rng() - 0.5) * 58;
-    cl.position.y -= 7.5 + rng() * 14;
-    cl.position.z += (rng() - 0.5) * 48;
-    const sx = 28 + rng() * 36, sz = 16 + rng() * 24;
+    cl.position.copy(homes[i]);
+    cl.position.x += (rng() - 0.5) * 42;
+    cl.position.y -= 13.5 + rng() * 10;
+    cl.position.z += (rng() - 0.5) * 34;
+    const sx = 34 + rng() * 34, sz = 18 + rng() * 20;
     cl.scale.set(sx, 1, sz);
     cl.renderOrder = -2;
     parent.add(cl);
-    clouds.push({mesh: cl, baseX: cl.position.x, phase: j * 0.72});
+    clouds.push({mesh: cl, baseX: cl.position.x, phase: j * 0.85});
   }
-
-  // 260 warm glowing valley lights ("万家灯火") + gentle golden firefly motes in dark valleys below
-  const lanternCount = 260;
-  const lanternGeo = new T.SphereGeometry(0.16, 6, 5);
-  const lanternMat = new T.MeshBasicMaterial({color: 0xffffff, toneMapped: false});
-  const lanterns = new T.InstancedMesh(lanternGeo, lanternMat, lanternCount);
-  const lanternPalette = [
-    new T.Color('#ffc466'), new T.Color('#ffe09a'), new T.Color('#ff9d42'),
-    new T.Color('#ffebb4'), new T.Color('#ffa854')
-  ];
-  const lanternBase = [];
-  for (let j = 0; j < lanternCount; j++) {
-    const leg = j % spanCount;
-    const u = rng();
-    const p = homes[leg].clone().lerp(homes[leg + 1], u);
-    // Natural village clusters in the valleys below the floating islands
-    const clusterOff = (j % 2 ? 1 : -1) * (12 + rng() * 44);
-    p.x += clusterOff + (rng() - 0.5) * 8;
-    p.y -= 6.5 + rng() * 20;
-    p.z += (rng() - 0.5) * 38;
-    const sz = 0.35 + (rng() ** 1.4) * 1.15;
-    lanternBase.push({p, sz, phase: rng() * Math.PI * 2});
-    dummy.position.copy(p);
-    dummy.scale.setScalar(sz);
-    dummy.rotation.set(0, 0, 0);
-    dummy.updateMatrix();
-    lanterns.setMatrixAt(j, dummy.matrix);
-    lanterns.setColorAt(j, lanternPalette[j % lanternPalette.length]);
-  }
-  lanterns.instanceColor.needsUpdate = true;
-  lanterns.frustumCulled = false;
-  parent.add(lanterns);
-
-  return {clouds, lanterns, lanternBase};
+  return {clouds};
 }
 
 // Dynamic Rising Luminous River Shader — rises synchronously underneath the character's flight direction
@@ -148,7 +109,7 @@ const dynamicRiverFragment = `
 
 export function createTimeFlow(scene) {
   const group = new T.Group(); group.name = '无桥独立夜景与动态飞行流光'; scene.add(group);
-  const {clouds, lanterns, lanternBase} = addMountainPeaksAndValleyLights(group);
+  const {clouds} = addValleyMist(group);
 
   // Dynamic free-flight luminous river (core + outer halo), invisible when not flying!
   const SEG = 110;
@@ -195,8 +156,8 @@ export function createTimeFlow(scene) {
   coreMesh.renderOrder = 1; haloMesh.renderOrder = 0;
   group.add(haloMesh, coreMesh);
 
-  // 72 Dynamic Rising Starlight Particles that only appear and surge during active flight
-  const pCount = 72;
+  // 28 Clean Delicate Sword-Qi Sparks that only appear during active flight
+  const pCount = 28;
   const packets = new T.InstancedMesh(new T.OctahedronGeometry(1), new T.MeshBasicMaterial({toneMapped: false}), pCount);
   packets.instanceMatrix.setUsage(T.DynamicDrawUsage);
   packets.frustumCulled = false;
@@ -289,20 +250,10 @@ export function createTimeFlow(scene) {
         packets.instanceMatrix.needsUpdate = true;
       }
 
-      // Gentle drifting valley mist & twinkling warm "万家灯火" lights
+      // Gentle drifting deep-valley mist (zero noisy mid-air particles)
       for (const cl of clouds) {
-        cl.mesh.position.x = cl.baseX + Math.sin(seconds * 0.14 + cl.phase) * 3.2;
+        cl.mesh.position.x = cl.baseX + Math.sin(seconds * 0.14 + cl.phase) * 2.8;
       }
-      for (let j = 0; j < lanternBase.length; j++) {
-        const lb = lanternBase[j];
-        const pulse = lb.sz * (0.80 + 0.28 * Math.sin(seconds * 1.8 + lb.phase));
-        work.position.set(lb.p.x, lb.p.y + Math.sin(seconds * 0.65 + lb.phase) * 0.35, lb.p.z);
-        work.rotation.set(0, 0, 0);
-        work.scale.setScalar(pulse);
-        work.updateMatrix();
-        lanterns.setMatrixAt(j, work.matrix);
-      }
-      lanterns.instanceMatrix.needsUpdate = true;
     }
   };
 }
